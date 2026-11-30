@@ -1,4 +1,4 @@
-export type SiteId = "dev" | "authStaging" | "authProduction" | "formsStaging" | "formsProduction";
+export type SiteId = "dev" | "authStaging" | "authProduction";
 export type SiteConfig = {
   id: SiteId;
   baseUrl: string;
@@ -39,13 +39,5 @@ export const SITES: Record<SiteId, SiteDefinition> = {
     links: createLinks({
       gcForms: "https://forms-formulaires.alpha.canada.ca/{locale}/forms",
     }),
-  },
-  formsStaging: {
-    baseUrl: "https://forms-staging.cdssandbox.xyz",
-    links: createLinks(),
-  },
-  formsProduction: {
-    baseUrl: "https://forms-formulaires.alpha.canada.ca",
-    links: createLinks(),
   },
 };

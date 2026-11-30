@@ -1,14 +1,14 @@
 import { headers } from "next/headers";
 import { vi } from "vitest";
 
-import { getServiceUrlFromHeaders } from "@lib/service-url";
+import { getServiceUrl } from "@lib/service-url";
 import { serverTranslation } from "@i18n/server";
 
 const TEST_SERVICE_URL = "https://idp.example";
 
 export const setupServerActionContext = () => {
   vi.mocked(headers).mockResolvedValue(new Headers());
-  vi.mocked(getServiceUrlFromHeaders).mockResolvedValue({
+  vi.mocked(getServiceUrl).mockResolvedValue({
     serviceUrl: TEST_SERVICE_URL,
   });
   vi.mocked(serverTranslation).mockResolvedValue({

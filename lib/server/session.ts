@@ -32,7 +32,7 @@ import {
   removeSessionFromCookie,
 } from "../cookies";
 
-import { getOriginalHost } from "./host";
+import { getAppHostname } from "./host";
 
 import "server-only";
 
@@ -136,12 +136,8 @@ export async function updateSession(options: UpdateSessionCommand): Promise<{
 
   const activeSession = await getActiveSessionCookie();
 
-  const host = await getOriginalHost();
-
   if (typeof challenges?.webAuthN !== "undefined") {
-    const [hostname] = host.split(":");
-
-    challenges.webAuthN.domain = hostname;
+    challenges.webAuthN.domain = getAppHostname();
   }
 
   const session = await setSessionAndUpdateCookie({

@@ -12,7 +12,7 @@ import { AuthenticatedAction } from "@lib/actions/authenticated";
 /*--------------------------------------------*
  * Internal Aliases
  *--------------------------------------------*/
-import { getOriginalHost } from "@lib/server/host";
+import { getAppHostname } from "@lib/server/host";
 import { AuthLevel } from "@lib/server/route-protection";
 import { validateVerifyU2FCommand } from "@lib/validation/validationSchemas";
 import { registerU2F, verifyU2FRegistration } from "@lib/zitadel";
@@ -39,17 +39,9 @@ type VerifyU2FCommand = {
 export const addU2F = AuthenticatedAction(
   { authLevel: AuthLevel.MFA_CHANGE_REQUIRED },
   async function addU2F(session) {
-    const host = await getOriginalHost();
-
-    const [hostname] = host.split(":");
-
-    if (!hostname) {
-      throw new Error("Could not get hostname");
-    }
-
     const userId = session.factors.user.id;
 
-    const result = await registerU2F({ userId, domain: hostname });
+    const result = await registerU2F({ userId, domain: getAppHostname() });
 
     const options = result.publicKeyCredentialCreationOptions;
 

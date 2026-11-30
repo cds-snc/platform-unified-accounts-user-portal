@@ -45,7 +45,7 @@ vi.mock("@lib/logger", () => ({
 }));
 
 vi.mock("@lib/service-url", () => ({
-  constructUrl: (_: NextRequest, path: string) => new URL(path, "https://portal.test"),
+  constructUrl: (path: string) => new URL(path, "https://portal.test"),
 }));
 
 describe("GET /password/reset/continue", () => {

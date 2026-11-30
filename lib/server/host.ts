@@ -1,13 +1,5 @@
-/*--------------------------------------------*
- * Framework and Third-Party
- *--------------------------------------------*/
-import { headers } from "next/headers";
-
-import { logMessage } from "@lib/logger";
-
-type HeaderReader = {
-  get: (name: string) => string | null;
-};
+// A single hostname with an optional port, e.g. "auth.cdssandbox.xyz" or "localhost:3002"
+const APP_HOST_PATTERN = /^[a-z0-9.-]+(?::\d+)?$/;
 
 export function normalizeHost(rawHost: string): string {
   return (
@@ -20,56 +12,28 @@ export function normalizeHost(rawHost: string): string {
   );
 }
 
-function getAppHosts(): string[] {
-  return (process.env.APP_HOSTS ?? "").split(",").map(normalizeHost).filter(Boolean);
-}
-
-function parseHostHeader(value: string | null): string | undefined {
-  const candidate = value?.split(",")[0]?.trim();
-
-  if (!candidate) {
-    return undefined;
-  }
-
-  try {
-    return new URL(`http://${candidate}`).host;
-  } catch {
-    return undefined;
-  }
-}
-
-export function getOriginalHostFromHeaders(_headers: HeaderReader): string {
-  const host =
-    parseHostHeader(_headers.get("x-forwarded-host")) ??
-    parseHostHeader(_headers.get("x-original-host")) ??
-    parseHostHeader(_headers.get("host"));
-
-  if (!host) {
-    logMessage.warn(`No host found in headers: ${host}`);
-    throw new Error("No host found in headers");
-  }
-
-  if (!getAppHosts().includes(normalizeHost(host))) {
-    throw new Error(`Untrusted host header: ${host}`);
-  }
-
-  return host;
-}
 /**
- * Gets the original host that the user sees in their browser URL.
- * When using rewrites this function prioritizes forwarded headers that preserve the original host.
+ * The single host this deployment serves, read from APP_HOST.
+ * Build URLs and WebAuthn domains from this value, never from request headers.
  *
- * ⚠️ SERVER-SIDE ONLY: This function can only be used in:
- * - Server Actions (functions with "use server")
- * - Server Components (React components that run on the server)
- * - Route Handlers (API routes)
- * - Middleware
- *
- * @returns The host string (e.g., "zitadel.com")
- * @throws Error if no host is found
+ * @throws Error if APP_HOST is not a single host
  */
-export async function getOriginalHost(): Promise<string> {
-  const _headers = await headers();
+export function getAppHost(): string {
+  const appHost = process.env.APP_HOST?.trim().toLowerCase() ?? "";
 
-  return getOriginalHostFromHeaders(_headers);
+  if (!APP_HOST_PATTERN.test(appHost)) {
+    throw new Error(`APP_HOST must be a single host, e.g. auth.cdssandbox.xyz: "${appHost}"`);
+  }
+
+  return appHost;
+}
+
+export function getAppHostname(): string {
+  return normalizeHost(getAppHost());
+}
+
+export function getAppOrigin(): string {
+  const protocol = getAppHostname() === "localhost" ? "http" : "https";
+
+  return `${protocol}://${getAppHost()}`;
 }

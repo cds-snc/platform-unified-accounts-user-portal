@@ -5,7 +5,7 @@ describe("GET /healthy", () => {
     "NOTIFY_API_KEY",
     "TEMPLATE_ID",
     "ZITADEL_API_URL",
-    "APP_HOSTS",
+    "APP_HOST",
     "ZITADEL_ORGANIZATION",
     "HCAPTCHA_SITE_KEY",
     "HCAPTCHA_SECRET",
@@ -66,6 +66,14 @@ describe("GET /healthy", () => {
     delete process.env.ZITADEL_API_URL;
     delete process.env.ZITADEL_SERVICE_USER_TOKEN;
     delete process.env.ZITADEL_SERVICE_USER_TOKEN_FILE;
+    const { GET } = await import("./route");
+
+    const response = await GET();
+    expect(response.status).toBe(503);
+  });
+
+  test("returns 503 when APP_HOST lists more than one host", async () => {
+    process.env.APP_HOST = "auth.cdssandbox.xyz,forms-staging.cdssandbox.xyz";
     const { GET } = await import("./route");
 
     const response = await GET();

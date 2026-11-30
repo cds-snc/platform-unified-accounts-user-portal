@@ -3,7 +3,7 @@ import { Prompt } from "@zitadel/proto/zitadel/oidc/v2/authorization_pb";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { constructUrl, getAuthRequest } = vi.hoisted(() => ({
-  constructUrl: vi.fn((_: NextRequest, path: string) => new URL(path, "https://portal.test")),
+  constructUrl: vi.fn((path: string) => new URL(path, "https://portal.test")),
   getAuthRequest: vi.fn(),
 }));
 
@@ -62,10 +62,7 @@ describe("GET /login", () => {
       "https://portal.test/register/before-you-start?requestId=oidc_zitadel-request-456&organization=test-organization"
     );
     expect(getAuthRequest).toHaveBeenCalledWith({ authRequestId: "request-123" });
-    expect(constructUrl).toHaveBeenCalledWith(
-      expect.any(NextRequest),
-      "/register/before-you-start"
-    );
+    expect(constructUrl).toHaveBeenCalledWith("/register/before-you-start");
   });
 
   it("redirects non-registration requests to interactive login", async () => {
@@ -83,10 +80,7 @@ describe("GET /login", () => {
       "https://portal.test/?requestId=oidc_request-123"
     );
     expect(getAuthRequest).toHaveBeenCalledWith({ authRequestId: "request-123" });
-    expect(constructUrl).toHaveBeenCalledWith(
-      expect.any(NextRequest),
-      "/?requestId=oidc_request-123"
-    );
+    expect(constructUrl).toHaveBeenCalledWith("/?requestId=oidc_request-123");
   });
 
   it("uses the original request ID when no authentication request is returned", async () => {

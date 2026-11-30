@@ -9,7 +9,7 @@ import {
   SITES,
 } from "@root/constants/site-config";
 
-import { getOriginalHost, normalizeHost } from "./server/host";
+import { getAppHostname, normalizeHost } from "./server/host";
 
 // Provides the site configuration for the different links between
 // Staging and Production
@@ -23,7 +23,7 @@ export class SiteConfigService {
     // When running unit tests we need to recreate the instance
     if (!this.instance || process.env.NODE_ENV === "test") {
       this.instance = new SiteConfigService(SITES);
-      SiteConfigService.resolvedHost = await getOriginalHost().then((host) => normalizeHost(host));
+      SiteConfigService.resolvedHost = getAppHostname();
     }
 
     return this.instance;

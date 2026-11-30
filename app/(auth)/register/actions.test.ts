@@ -29,7 +29,7 @@ vi.mock("@lib/server/cookie", () => ({
 }));
 
 vi.mock("@lib/service-url", () => ({
-  getServiceUrlFromHeaders: vi.fn(),
+  getServiceUrl: vi.fn(),
 }));
 
 vi.mock("@lib/validation/validationSchemas", () => ({
