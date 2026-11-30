@@ -9,7 +9,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 /*--------------------------------------------*
  * Internal Aliases
  *--------------------------------------------*/
-import { Cookie } from "@lib/cookies";
 import { buildUrlWithRequestId } from "@lib/utils";
 import { useTranslation } from "@i18n";
 import { ToastContainer } from "@components/ui/toast/Toast";
@@ -22,11 +21,12 @@ import { checkActiveSession, continueOidcSessionSelection, setSession } from "..
  *--------------------------------------------*/
 import { LoginForm } from "./LoginForm";
 import { SessionSelect } from "./SessionSelect";
+import type { SessionSummary } from "./types";
 
 type SignInProps = {
   requestId?: string;
   registerLink: string;
-  allSessions: Map<string, Cookie>;
+  allSessions: Map<string, SessionSummary>;
 };
 
 export const SignIn = ({ requestId, registerLink, allSessions }: SignInProps) => {

@@ -4,7 +4,6 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 
-import { Cookie } from "@lib/cookies";
 /*--------------------------------------------*
  * Internal Aliases
  *--------------------------------------------*/
@@ -27,9 +26,15 @@ import { ErrorSummary } from "@components/ui/form/ErrorSummary";
  * Parent Relative
  *--------------------------------------------*/
 import { submitLoginForm } from "../actions";
+
+/*--------------------------------------------*
+ * Local Relative
+ *--------------------------------------------*/
+import type { SessionSummary } from "./types";
+
 type Props = {
   requestId?: string;
-  session?: Cookie;
+  session?: SessionSummary;
   isOtherSession?: boolean;
 };
 

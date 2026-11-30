@@ -1,7 +1,6 @@
 /*--------------------------------------------*
  * Framework and Third-Party
  *--------------------------------------------*/
-import type { Cookie } from "@lib/cookies";
 import { cn } from "@lib/utils";
 import { useTranslation } from "@i18n";
 /*--------------------------------------------*
@@ -10,11 +9,14 @@ import { useTranslation } from "@i18n";
 import { Avatar } from "@components/account/user-avatar/Avatar";
 import { ArrowRightSelector } from "@components/icons/ArrowRightSelector";
 import { OtherAccountIcon } from "@components/icons/OtherAccountIcon";
+
 /*--------------------------------------------*
  * Local Relative
  *--------------------------------------------*/
+import type { SessionSummary } from "./types";
+
 type SessionSelectProps = {
-  sessions: Map<string, Cookie>;
+  sessions: Map<string, SessionSummary>;
   selectSession: (sessionId: string) => void;
 };
 
@@ -52,7 +54,7 @@ const SessionTile = ({
 }: {
   label?: string;
   ariaLabel?: string;
-  session?: Cookie;
+  session?: SessionSummary;
   first?: boolean;
   last?: boolean;
   select: () => void;
