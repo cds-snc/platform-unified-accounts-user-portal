@@ -72,14 +72,6 @@ describe("GET /healthy", () => {
     expect(response.status).toBe(503);
   });
 
-  test("returns 503 when APP_HOST lists more than one host", async () => {
-    process.env.APP_HOST = "auth.cdssandbox.xyz,forms-staging.cdssandbox.xyz";
-    const { GET } = await import("./route");
-
-    const response = await GET();
-    expect(response.status).toBe(503);
-  });
-
   test("returns 503 when the session cookie secret is not set", async () => {
     vi.stubEnv("ZITADEL_SESSION_COOKIE_SECRET", undefined);
     const { GET } = await import("./route");

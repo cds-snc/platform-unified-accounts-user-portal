@@ -14,7 +14,6 @@ export function normalizeHost(rawHost: string): string {
 
 /**
  * The single host this deployment serves, read from APP_HOST.
- * Build URLs and WebAuthn domains from this value, never from request headers.
  *
  * @throws Error if APP_HOST is not a single host
  */
