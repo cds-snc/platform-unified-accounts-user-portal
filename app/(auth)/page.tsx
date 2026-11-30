@@ -13,13 +13,15 @@ import { AuthPanel } from "@components/auth/AuthPanel";
  * Local Relative
  *--------------------------------------------*/
 import { SignIn } from "./components/SignIn";
+import type { SessionSummary } from "./components/types";
 
 export default async function LoginPage(props: { searchParams: Promise<SearchParams> }) {
   const searchParams = await props.searchParams;
   const requestId = searchParams.requestId;
 
   const allPreviousSessions = await getAllSessions(false).then(
-    async (sessions) => new Map(sessions.map((session) => [session.id, session]))
+    (sessions) =>
+      new Map<string, SessionSummary>(sessions.map(({ id, loginName }) => [id, { id, loginName }]))
   );
 
   const registerLink = buildUrlWithRequestId("/register/before-you-start", requestId);
