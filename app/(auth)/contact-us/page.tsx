@@ -2,6 +2,7 @@
  * Internal Aliases
  *--------------------------------------------*/
 
+import { getCaptchaSiteKey } from "@lib/server/hcaptcha";
 import { AuthPanel } from "@components/auth/AuthPanel";
 
 /*--------------------------------------------*
@@ -12,7 +13,7 @@ import { ContactUsForm } from "./components/ContactUsForm";
 export default async function ContactUsPage() {
   return (
     <AuthPanel titleI18nKey="contact-us:title" descriptionI18nKey="contact-us:description">
-      <ContactUsForm siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""} />
+      <ContactUsForm siteKey={(await getCaptchaSiteKey()) ?? ""} />
     </AuthPanel>
   );
 }

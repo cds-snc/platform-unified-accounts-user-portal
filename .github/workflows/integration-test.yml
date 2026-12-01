@@ -19,6 +19,10 @@ on:
         required: false
         default: "test:playwright"
         type: string
+      hcaptcha_failure_tests:
+        required: false
+        default: false
+        type: boolean
     secrets:
       log_analytics_workspace_id:
         required: true
@@ -91,6 +95,7 @@ jobs:
           TEST_CALLBACK_URL: ${{ secrets.test_callback_url }}
           TEST_CLIENT_ID: ${{ secrets.test_client_id }}
           TEST_COMMAND: ${{ inputs.test_command }}
+          HCAPTCHA_FAILURE_TESTS: ${{ inputs.hcaptcha_failure_tests }}
           TOTP_SECRET: ${{ secrets.totp_secret }}
           ZITADEL_ORGANIZATION_ID: ${{ secrets.zitadel_organization_id }}
           ZITADEL_SERVICE_ACCOUNT_KEY: ${{ secrets.zitadel_service_account_key }}
