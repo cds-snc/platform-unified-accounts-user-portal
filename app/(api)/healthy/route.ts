@@ -3,11 +3,11 @@
  *--------------------------------------------*/
 import { NextResponse } from "next/server";
 
+import { isValidAppHost } from "@lib/server/host";
 import { getSigningSecrets } from "@lib/signing";
 
 export async function GET() {
   const requiredEnvVars = [
-    "APP_HOST",
     "NOTIFY_API_KEY",
     "TEMPLATE_ID",
     "ZITADEL_API_URL",
@@ -21,12 +21,14 @@ export async function GET() {
   );
   const hasSessionCookieSecrets = getSigningSecrets("ZITADEL_SESSION_COOKIE_SECRET", 32).length > 0;
   const hasPasswordResetSecrets = getSigningSecrets("PASSWORD_RESET_SECRET", 32).length > 0;
+  const hasValidAppHost = isValidAppHost();
 
   if (
     missing.length > 0 ||
     !hasServiceUserToken ||
     !hasSessionCookieSecrets ||
-    !hasPasswordResetSecrets
+    !hasPasswordResetSecrets ||
+    !hasValidAppHost
   ) {
     return NextResponse.json({ error: "Missing required environment variables" }, { status: 503 });
   }
