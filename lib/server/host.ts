@@ -1,18 +1,5 @@
-/*--------------------------------------------*
- * Framework and Third-Party
- *--------------------------------------------*/
-import { headers } from "next/headers";
-
-import { TRUSTED_DOMAINS } from "@root/constants/site-config";
-import { logMessage } from "@lib/logger";
-
-type HeaderReader = {
-  get: (name: string) => string | null;
-};
-
-const TRUSTED_SITE_HOSTS = Object.values(TRUSTED_DOMAINS).map((config) => {
-  return normalizeHost(config.baseUrl);
-});
+const LOOPBACK_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
+const DNS_LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
 export function normalizeHost(rawHost: string): string {
   return (
@@ -25,78 +12,48 @@ export function normalizeHost(rawHost: string): string {
   );
 }
 
-export const isTrustedSiteHost = (rawHost: string): boolean => {
-  const normalizedHost = normalizeHost(rawHost);
+// APP_HOST is the single host this deployment serves, e.g. "auth.cdssandbox.xyz" or "localhost:3002"
+function readAppHost(): string {
+  return process.env.APP_HOST?.trim().toLowerCase() ?? "";
+}
 
-  // Check for exact match
-  if (TRUSTED_SITE_HOSTS.includes(normalizedHost)) {
+function parseAppHost(): URL {
+  return new URL(`http://${readAppHost()}`);
+}
+
+/**
+ * Checks that APP_HOST is a single valid host with an optional port.
+ */
+export function isValidAppHost(): boolean {
+  const appHost = readAppHost();
+  const url = URL.parse(`http://${appHost}`);
+
+  if (!url || url.host !== appHost) {
+    return false;
+  }
+
+  // IPv6 addresses are validated by the URL parser
+  if (url.hostname.startsWith("[")) {
     return true;
   }
 
-  // Check if it's a subdomain of a trusted host
-  return TRUSTED_SITE_HOSTS.some((trustedHost) => {
-    return normalizedHost.endsWith(`.${trustedHost}`);
-  });
-};
-
-function parseHostHeader(value: string | null): string | undefined {
-  const candidate = value?.split(",")[0]?.trim();
-
-  if (!candidate) {
-    return undefined;
-  }
-
-  try {
-    return new URL(`http://${candidate}`).host;
-  } catch {
-    return undefined;
-  }
+  return (
+    url.hostname.length <= 253 &&
+    url.hostname.split(".").every((label) => DNS_LABEL_PATTERN.test(label))
+  );
 }
 
-function isLocalHost(host: string): boolean {
-  const hostname = new URL(`http://${host}`).hostname;
-
-  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+export function getAppHost(): string {
+  return parseAppHost().host;
 }
 
-function isLambdaPRReviewHost(host: string): boolean {
-  const hostname = new URL(`http://${host}`).hostname;
-
-  return process.env.PR_REVIEW === "true" && hostname.endsWith(".lambda-url.ca-central-1.on.aws");
+export function getAppHostname(): string {
+  return parseAppHost().hostname;
 }
 
-export function getOriginalHostFromHeaders(_headers: HeaderReader): string {
-  const host =
-    parseHostHeader(_headers.get("x-forwarded-host")) ??
-    parseHostHeader(_headers.get("x-original-host")) ??
-    parseHostHeader(_headers.get("host"));
+export function getAppOrigin(): string {
+  const { host, hostname } = parseAppHost();
+  const protocol = LOOPBACK_HOSTNAMES.has(hostname) ? "http" : "https";
 
-  if (!host) {
-    logMessage.warn(`No host found in headers: ${host}`);
-    throw new Error("No host found in headers");
-  }
-
-  if (!isLocalHost(host) && !isLambdaPRReviewHost(host) && !isTrustedSiteHost(host)) {
-    throw new Error(`Untrusted host header: ${host}`);
-  }
-
-  return host;
-}
-/**
- * Gets the original host that the user sees in their browser URL.
- * When using rewrites this function prioritizes forwarded headers that preserve the original host.
- *
- * ⚠️ SERVER-SIDE ONLY: This function can only be used in:
- * - Server Actions (functions with "use server")
- * - Server Components (React components that run on the server)
- * - Route Handlers (API routes)
- * - Middleware
- *
- * @returns The host string (e.g., "zitadel.com")
- * @throws Error if no host is found
- */
-export async function getOriginalHost(): Promise<string> {
-  const _headers = await headers();
-
-  return getOriginalHostFromHeaders(_headers);
+  return `${protocol}://${host}`;
 }

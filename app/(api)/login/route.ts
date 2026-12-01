@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
 
   // RP is requesting the registration flow
   if (authRequest && authRequest.prompt.includes(Prompt.CREATE)) {
-    const registerUrl = constructUrl(request, "/register/before-you-start");
+    const registerUrl = constructUrl("/register/before-you-start");
     registerUrl.searchParams.set("requestId", oidcRequestId);
 
     registerUrl.searchParams.set("organization", ZITADEL_ORGANIZATION);
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "login_required" }, { status: 400 });
   }
 
-  const loginNameUrl = constructUrl(request, buildUrlWithRequestId("/", oidcRequestId));
+  const loginNameUrl = constructUrl(buildUrlWithRequestId("/", oidcRequestId));
 
   return NextResponse.redirect(loginNameUrl);
 }

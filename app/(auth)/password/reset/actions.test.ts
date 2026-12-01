@@ -50,7 +50,7 @@ vi.mock("@gcforms/connectors", () => ({
 }));
 
 vi.mock("@lib/service-url", () => ({
-  getServiceUrlFromHeaders: vi.fn(),
+  getServiceUrl: vi.fn(),
 }));
 
 vi.mock("@lib/site-config", () => ({

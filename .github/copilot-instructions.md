@@ -23,8 +23,7 @@ Use `"use server"` directive and return `{ error: string } | { redirect: string 
 export const submitPasswordForm = async (
   command: SubmitPasswordCommand
 ): Promise<{ error: string } | { redirect: string }> => {
-  const _headers = await headers();
-  const { serviceUrl } = getServiceUrlFromHeaders(_headers);
+  const { serviceUrl } = await getServiceUrl();
   // ... validation and Zitadel API calls
 };
 ```

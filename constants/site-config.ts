@@ -1,4 +1,4 @@
-export type SiteId = "dev" | "authStaging" | "authProduction" | "formsStaging" | "formsProduction";
+export type SiteId = "dev" | "authStaging" | "authProduction";
 export type SiteConfig = {
   id: SiteId;
   baseUrl: string;
@@ -11,7 +11,7 @@ export type SiteLinkKey = "about" | "termsOfUse" | "sla" | "support" | "gcForms"
 type SiteLinkValue = string | false;
 type SiteLinksConfig = Record<SiteLinkKey, SiteLinkValue>;
 
-export type TrustedDomainConfig = Pick<SiteConfig, "baseUrl"> & {
+export type SiteDefinition = Pick<SiteConfig, "baseUrl"> & {
   links: SiteLinksConfig;
 };
 
@@ -25,7 +25,7 @@ const createLinks = (overrides: Partial<SiteLinksConfig> = {}): SiteLinksConfig 
   ...overrides,
 });
 
-export const TRUSTED_DOMAINS: Record<SiteId, TrustedDomainConfig> = {
+export const SITES: Record<SiteId, SiteDefinition> = {
   dev: {
     baseUrl: "http://localhost:3002",
     links: createLinks(),
@@ -39,13 +39,5 @@ export const TRUSTED_DOMAINS: Record<SiteId, TrustedDomainConfig> = {
     links: createLinks({
       gcForms: "https://forms-formulaires.alpha.canada.ca/{locale}/forms",
     }),
-  },
-  formsStaging: {
-    baseUrl: "https://forms-staging.cdssandbox.xyz",
-    links: createLinks(),
-  },
-  formsProduction: {
-    baseUrl: "https://forms-formulaires.alpha.canada.ca",
-    links: createLinks(),
   },
 };
