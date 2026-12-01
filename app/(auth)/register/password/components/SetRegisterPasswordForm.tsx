@@ -2,6 +2,7 @@
  * Framework and Third-Party
  *--------------------------------------------*/
 import { useState } from "react";
+import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { PasswordComplexitySettings } from "@zitadel/proto/zitadel/settings/v2/password_settings_pb";
 
 import { getSafeErrorMessageFromKey } from "@lib/safeErrorMessage";
@@ -12,6 +13,7 @@ import { validateAccount } from "@lib/validation/validationSchemas";
 import { useTranslation } from "@i18n/client";
 import { PasswordValidationForm } from "@components/auth/password-validation/PasswordValidationForm";
 import { Alert, ErrorStatus } from "@components/ui/form";
+import { CaptchaFail } from "@components/ui/form-captcha/CaptchaFail";
 
 /*--------------------------------------------*
  * Parent Relative
@@ -25,7 +27,9 @@ export function SetRegisterPasswordForm({
   lastname,
   inviteCode,
   requestId,
+  siteKey,
 }: {
+  siteKey: string;
   passwordComplexitySettings: PasswordComplexitySettings;
   email: string;
   firstname: string;
@@ -36,6 +40,7 @@ export function SetRegisterPasswordForm({
   const { t } = useTranslation(["password", "register"]);
 
   const [error, setError] = useState("");
+  const { captcha, execute, reset } = useHCaptcha({ siteKey });
 
   const successCallback = async ({ password }: { password: string }) => {
     // Validate account data again to be safe
@@ -44,29 +49,48 @@ export function SetRegisterPasswordForm({
     });
     if (!validateAccountData.success) {
       setError("password:create.missingOrInvalidData.title");
+      return;
     }
 
-    const response = await registerUser({
-      email,
-      firstName: firstname,
-      lastName: lastname,
-      password,
-      requestId,
-      inviteCode,
-    });
+    try {
+      const captchaResult = await execute();
+      if (!captchaResult.verified) {
+        setError("captchaFailed");
+        return;
+      }
 
-    /*****
-     * End region
-     */
+      const response = await registerUser({
+        captchaToken: captchaResult.token,
+        email,
+        firstName: firstname,
+        lastName: lastname,
+        password,
+        requestId,
+        inviteCode,
+      });
 
-    if (response?.error) {
-      setError(response.error);
-      return;
+      /*****
+       * End region
+       */
+
+      if (response?.error) {
+        setError(response.error);
+        return;
+      }
+    } catch {
+      setError("register:errors.couldNotRegisterUser");
+    } finally {
+      reset();
     }
   };
 
+  if (error === "captchaFailed") {
+    return <CaptchaFail />;
+  }
+
   return (
     <>
+      {captcha}
       {error && (
         <Alert type={ErrorStatus.ERROR}>
           {getSafeErrorMessageFromKey({

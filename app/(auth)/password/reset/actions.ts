@@ -20,6 +20,7 @@ import {
   getPasswordResetTemplate,
 } from "@lib/emailTemplates";
 import { logMessage } from "@lib/logger";
+import { verifyFormCaptcha } from "@lib/server/hcaptcha";
 import { passwordResetWithCode, verifyPassword } from "@lib/server/password";
 import {
   getPasswordResetRequest,
@@ -43,13 +44,20 @@ type SendResetCodeCommand = {
 };
 
 export const submitUserNameForm = async (
-  command: SendResetCodeCommand
+  command: SendResetCodeCommand & { captchaToken: string }
 ): Promise<{ error: string } | { success: true }> => {
   const validationResult = await validateUsername({
     username: command.loginName,
   });
   if (!validationResult.success) {
     logMessage.warn("Server side validation failed for password reset username");
+    const { t } = await serverTranslation("password");
+    return { error: t("password:errors.couldNotSendResetLink") };
+  }
+
+  const captchaResult = await verifyFormCaptcha(command.captchaToken);
+  if (!captchaResult.verified) {
+    logMessage.warn("hCaptcha verification failed for password reset");
     const { t } = await serverTranslation("password");
     return { error: t("password:errors.couldNotSendResetLink") };
   }

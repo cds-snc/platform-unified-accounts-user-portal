@@ -10,6 +10,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { logMessage } from "@lib/logger";
+import { verifyFormCaptcha } from "@lib/server/hcaptcha";
 import { passwordResetWithCode, verifyPassword } from "@lib/server/password";
 import { checkAuthenticationLevel } from "@lib/server/route-protection";
 import { createSigner } from "@lib/signing";
@@ -24,6 +25,8 @@ import { setupServerActionContext } from "../../../../test/helpers/serverAction"
 import { mockRedirect } from "../../../../test/mocks/next/navigation";
 
 import { resendPasswordResetEmail, resetPassword, submitUserNameForm } from "./actions";
+
+vi.mock("@lib/server/hcaptcha", () => ({ verifyFormCaptcha: vi.fn() }));
 
 vi.mock("@lib/server/password", () => ({
   passwordResetWithCode: vi.fn(),
@@ -91,6 +94,7 @@ describe("submitUserNameForm", () => {
   const submit = async () => {
     await expect(
       submitUserNameForm({
+        captchaToken: "captcha-token",
         loginName: "person@canada.ca",
         requestId: "req-123",
       })
@@ -98,8 +102,21 @@ describe("submitUserNameForm", () => {
     await (vi.mocked(after).mock.calls[0][0] as () => Promise<void>)();
   };
 
+  it("does not store a request or schedule email when CAPTCHA verification fails", async () => {
+    vi.mocked(verifyFormCaptcha).mockResolvedValue({ verified: false, reason: "invalid-response" });
+
+    await expect(
+      submitUserNameForm({ loginName: "person@canada.ca", captchaToken: "invalid-token" })
+    ).resolves.toHaveProperty("error");
+
+    expect(setCookie).not.toHaveBeenCalled();
+    expect(after).not.toHaveBeenCalled();
+    expect(listUsers).not.toHaveBeenCalled();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(verifyFormCaptcha).mockResolvedValue({ verified: true, score: 0.5 });
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-10-20T12:00:00Z"));
     setupServerActionContext();
@@ -172,9 +189,9 @@ describe("submitUserNameForm", () => {
     "uses the expected delivery mode with PR_REVIEW=%s",
     async (review) => {
       vi.stubEnv("PR_REVIEW", review);
-      await expect(submitUserNameForm({ loginName: "person@canada.ca" })).rejects.toThrow(
-        "NEXT_REDIRECT"
-      );
+      await expect(
+        submitUserNameForm({ captchaToken: "captcha-token", loginName: "person@canada.ca" })
+      ).rejects.toThrow("NEXT_REDIRECT");
       if (review === "true") {
         expect(after).not.toHaveBeenCalled();
         expect(listUsers).toHaveBeenCalledExactlyOnceWith({ loginName: "person@canada.ca" });
@@ -221,13 +238,21 @@ describe("submitUserNameForm", () => {
     };
 
     await expect(
-      submitUserNameForm({ loginName: "person@canada.ca", requestId: "oidc_V2_123" })
+      submitUserNameForm({
+        captchaToken: "captcha-token",
+        loginName: "person@canada.ca",
+        requestId: "oidc_V2_123",
+      })
     ).rejects.toThrow("NEXT_REDIRECT");
     await (vi.mocked(after).mock.lastCall![0] as () => Promise<void>)();
     expect(tokenPayload()).toMatchObject({ userId: "user-123", requestId: "oidc_V2_123" });
 
     await expect(
-      submitUserNameForm({ loginName: "person@canada.ca", requestId: "a".repeat(201) })
+      submitUserNameForm({
+        captchaToken: "captcha-token",
+        loginName: "person@canada.ca",
+        requestId: "a".repeat(201),
+      })
     ).rejects.toThrow("NEXT_REDIRECT");
     await (vi.mocked(after).mock.lastCall![0] as () => Promise<void>)();
     expect(tokenPayload()).not.toHaveProperty("requestId");
@@ -244,7 +269,9 @@ describe("submitUserNameForm", () => {
   });
 
   it("does not attempt to send email when username validation fails", async () => {
-    await expect(submitUserNameForm({ loginName: "" })).resolves.toEqual({
+    await expect(
+      submitUserNameForm({ captchaToken: "captcha-token", loginName: "" })
+    ).resolves.toEqual({
       error: "translated:password:errors.couldNotSendResetLink",
     });
     expect(after).not.toHaveBeenCalled();
@@ -261,9 +288,9 @@ describe("submitUserNameForm", () => {
 
   it("fails before scheduling delivery when the reset signing secret is missing", async () => {
     vi.stubEnv("PASSWORD_RESET_SECRET", undefined);
-    await expect(submitUserNameForm({ loginName: "person@canada.ca" })).rejects.toThrow(
-      "Signing secret is not configured"
-    );
+    await expect(
+      submitUserNameForm({ captchaToken: "captcha-token", loginName: "person@canada.ca" })
+    ).rejects.toThrow("Signing secret is not configured");
     expect(after).not.toHaveBeenCalled();
     expect(sendEmail).not.toHaveBeenCalled();
   });
@@ -277,7 +304,11 @@ describe("submitUserNameForm", () => {
     "resends only for the original signed request (exists=%s, PR_REVIEW=%s)",
     async (exists, review) => {
       await expect(
-        submitUserNameForm({ loginName: "person@canada.ca", requestId: "oidc_original" })
+        submitUserNameForm({
+          captchaToken: "captcha-token",
+          loginName: "person@canada.ca",
+          requestId: "oidc_original",
+        })
       ).rejects.toThrow("NEXT_REDIRECT");
       vi.clearAllMocks();
       vi.stubEnv("PR_REVIEW", review);
@@ -318,9 +349,9 @@ describe("submitUserNameForm", () => {
   it.each(["missing", "tampered", "expired"])(
     "rejects a %s reset request without scheduling email",
     async (scenario) => {
-      await expect(submitUserNameForm({ loginName: "person@canada.ca" })).rejects.toThrow(
-        "NEXT_REDIRECT"
-      );
+      await expect(
+        submitUserNameForm({ captchaToken: "captcha-token", loginName: "person@canada.ca" })
+      ).rejects.toThrow("NEXT_REDIRECT");
       if (scenario === "missing") cookieValues.clear();
       if (scenario === "tampered") {
         const [encoded, signature] = cookieValues.get("password-reset-request")!.split(".");

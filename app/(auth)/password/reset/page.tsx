@@ -16,7 +16,7 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
       titleI18nKey="password:reset.start.title"
       descriptionI18nKey="password:reset.start.description"
     >
-      <UserNameForm requestId={requestId} />
+      <UserNameForm requestId={requestId} siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""} />
     </AuthPanel>
   );
 }

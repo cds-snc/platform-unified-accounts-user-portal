@@ -16,6 +16,7 @@ import { logMessage } from "@lib/logger";
  * Internal Aliases
  *--------------------------------------------*/
 import { createSessionAndUpdateCookie } from "@lib/server/cookie";
+import { verifyFormCaptcha } from "@lib/server/hcaptcha";
 import { validateAccountWithPassword, validateCode } from "@lib/validation/validationSchemas";
 import { checkEmailVerification } from "@lib/verify-helper";
 import { addHumanUser, listUsers, setPassword, updateHuman, verifyInviteCode } from "@lib/zitadel";
@@ -23,6 +24,7 @@ import { addHumanUser, listUsers, setPassword, updateHuman, verifyInviteCode } f
 import { sendVerificationEmail } from "./verify/action";
 
 type RegisterUserCommand = {
+  captchaToken: string;
   email: string;
   firstName: string;
   lastName: string;
@@ -34,6 +36,12 @@ type RegisterUserCommand = {
 // When registration is open export the `registerUser` function
 
 export async function registerUser(command: RegisterUserCommand) {
+  const captchaResult = await verifyFormCaptcha(command.captchaToken);
+  if (!captchaResult.verified) {
+    logMessage.warn("hCaptcha verification failed for registration");
+    return { error: "register:errors.couldNotCreateUser" };
+  }
+
   if (process.env.OPEN_REGISTRATION !== "true") {
     if (command.inviteCode) {
       return completeInvite(command as CompleteInviteCommand);

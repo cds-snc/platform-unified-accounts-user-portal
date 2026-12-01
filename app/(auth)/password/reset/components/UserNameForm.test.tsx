@@ -1,3 +1,4 @@
+import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,6 +9,12 @@ import { useTranslation } from "@i18n/client";
 import { submitUserNameForm } from "../actions";
 
 import { UserNameForm } from "./UserNameForm";
+
+vi.mock("@gcforms/hcaptcha/client", () => ({ useHCaptcha: vi.fn() }));
+
+vi.mock("@components/ui/form-captcha/CaptchaFail", () => ({
+  CaptchaFail: () => <div>captcha-failed</div>,
+}));
 
 vi.mock("@i18n/client", () => ({
   useTranslation: vi.fn(),
@@ -29,6 +36,11 @@ describe("UserNameForm", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useHCaptcha).mockReturnValue({
+      captcha: null,
+      execute: vi.fn().mockResolvedValue({ verified: true, token: "captcha-token" }),
+      reset: vi.fn(),
+    } as never);
 
     vi.mocked(useTranslation).mockReturnValue({
       t: (key: string) => key,
@@ -38,10 +50,29 @@ describe("UserNameForm", () => {
   });
 
   it("renders username field and continue button", () => {
-    const { getByLabelText, getByRole } = render(<UserNameForm requestId="req-123" />);
+    const { getByLabelText, getByRole } = render(
+      <UserNameForm siteKey="site-key" requestId="req-123" />
+    );
 
     expect(getByLabelText(/form\.label/i)).toBeInTheDocument();
     expect(getByRole("button", { name: "common:button.continue" })).toBeInTheDocument();
+  });
+
+  it("does not request a reset when the CAPTCHA challenge fails", async () => {
+    vi.mocked(useHCaptcha).mockReturnValue({
+      captcha: null,
+      execute: vi.fn().mockResolvedValue({ verified: false }),
+      reset: vi.fn(),
+    } as never);
+    const { getByLabelText, getByRole, findByText } = render(
+      <UserNameForm siteKey="site-key" requestId="req-123" />
+    );
+
+    await userEvent.type(getByLabelText(/form\.label/i), "person@canada.ca");
+    await userEvent.click(getByRole("button", { name: "common:button.continue" }));
+
+    expect(await findByText("captcha-failed")).toBeInTheDocument();
+    expect(submitUserNameForm).not.toHaveBeenCalled();
   });
 
   it("shows validation error and does not submit when username is invalid", async () => {
@@ -50,7 +81,9 @@ describe("UserNameForm", () => {
       issues: [{ path: [{ key: "username" }], message: "requiredUsername" }],
     } as never);
 
-    const { getByRole, getByText } = render(<UserNameForm requestId="req-123" />);
+    const { getByRole, getByText } = render(
+      <UserNameForm siteKey="site-key" requestId="req-123" />
+    );
 
     await userEvent.click(getByRole("button", { name: "common:button.continue" }));
 
@@ -63,11 +96,14 @@ describe("UserNameForm", () => {
   });
 
   it("submits username and redirects when action succeeds", async () => {
-    const { getByLabelText, getByRole } = render(<UserNameForm requestId="req-123" />);
+    const { getByLabelText, getByRole } = render(
+      <UserNameForm siteKey="site-key" requestId="req-123" />
+    );
 
     await userEvent.type(getByLabelText(/form\.label/i), "person@canada.ca");
     await userEvent.click(getByRole("button", { name: "common:button.continue" }));
     expect(submitUserNameForm).toHaveBeenCalledWith({
+      captchaToken: "captcha-token",
       loginName: "person@canada.ca",
 
       requestId: "req-123",
@@ -78,7 +114,7 @@ describe("UserNameForm", () => {
     vi.mocked(submitUserNameForm).mockResolvedValue({ error: "raw backend message" } as never);
 
     const { getByLabelText, getByRole, getAllByText, queryByText } = render(
-      <UserNameForm requestId="req-123" />
+      <UserNameForm siteKey="site-key" requestId="req-123" />
     );
 
     await userEvent.type(getByLabelText(/form\.label/i), "person@canada.ca");

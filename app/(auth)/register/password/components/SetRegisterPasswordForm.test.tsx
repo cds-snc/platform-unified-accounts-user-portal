@@ -1,3 +1,4 @@
+import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,6 +10,12 @@ import { createTranslationStub } from "../../../../../test/helpers/client";
 import { registerUser } from "../../actions";
 
 import { SetRegisterPasswordForm } from "./SetRegisterPasswordForm";
+
+vi.mock("@gcforms/hcaptcha/client", () => ({ useHCaptcha: vi.fn() }));
+
+vi.mock("@components/ui/form-captcha/CaptchaFail", () => ({
+  CaptchaFail: () => <div>captcha-failed</div>,
+}));
 
 vi.mock("@i18n/client", () => ({
   useTranslation: vi.fn(() => ({
@@ -43,6 +50,7 @@ vi.mock("@components/auth/password-validation/PasswordValidationForm", () => ({
 
 describe("SetRegisterPasswordForm", () => {
   const baseProps = {
+    siteKey: "site-key",
     passwordComplexitySettings: {} as never,
     email: "person@canada.ca",
     firstname: "Person",
@@ -52,6 +60,11 @@ describe("SetRegisterPasswordForm", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useHCaptcha).mockReturnValue({
+      captcha: null,
+      execute: vi.fn().mockResolvedValue({ verified: true, token: "captcha-token" }),
+      reset: vi.fn(),
+    } as never);
 
     vi.mocked(useTranslation).mockReturnValue(createTranslationStub() as never);
 
@@ -71,12 +84,27 @@ describe("SetRegisterPasswordForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "trigger-password-submit" }));
 
     expect(registerUser).toHaveBeenCalledWith({
+      captchaToken: "captcha-token",
       email: "person@canada.ca",
       firstName: "Person",
       lastName: "Example",
       password: "P@ssw0rd",
       inviteCode: "invite-code",
     });
+  });
+
+  it("does not register when the CAPTCHA challenge fails", async () => {
+    vi.mocked(useHCaptcha).mockReturnValue({
+      captcha: null,
+      execute: vi.fn().mockResolvedValue({ verified: false }),
+      reset: vi.fn(),
+    } as never);
+    render(<SetRegisterPasswordForm {...baseProps} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "trigger-password-submit" }));
+
+    expect(await screen.findByText("captcha-failed")).toBeInTheDocument();
+    expect(registerUser).not.toHaveBeenCalled();
   });
 
   it("shows server returned error and does not redirect", async () => {
@@ -93,7 +121,7 @@ describe("SetRegisterPasswordForm", () => {
     });
   });
 
-  it("continues registration call even when account validation fails", async () => {
+  it("does not register when account validation fails", async () => {
     vi.mocked(validateAccount).mockResolvedValue({ success: false } as never);
     vi.mocked(registerUser).mockResolvedValue({
       error: "register:errors.couldNotCreateUser",
@@ -104,9 +132,9 @@ describe("SetRegisterPasswordForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "trigger-password-submit" }));
 
     await waitFor(() => {
-      expect(screen.getByText("register:errors.couldNotCreateUser")).toBeInTheDocument();
+      expect(screen.getByText("password:create.missingOrInvalidData.title")).toBeInTheDocument();
     });
-    expect(registerUser).toHaveBeenCalled();
+    expect(registerUser).not.toHaveBeenCalled();
   });
 
   it("uses a safe fallback instead of displaying unknown server errors", async () => {

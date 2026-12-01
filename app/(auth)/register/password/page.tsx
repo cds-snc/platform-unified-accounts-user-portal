@@ -31,7 +31,10 @@ export default async function Page() {
       titleI18nKey="register:password.title"
       descriptionI18nKey="register:password.description"
     >
-      <PasswordPageClient passwordComplexitySettings={passwordComplexitySettings} />
+      <PasswordPageClient
+        passwordComplexitySettings={passwordComplexitySettings}
+        siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""}
+      />
     </AuthPanel>
   );
 }
