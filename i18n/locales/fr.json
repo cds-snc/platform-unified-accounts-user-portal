@@ -119,9 +119,9 @@
   },
   "contact-us": {
     "description": {
-      "link": "FR - Government of Canada contacts",
+      "link": "Coordonnées du gouvernement du Canada",
       "linkUrl": "https://www.canada.ca/fr/contact.html",
-      "text": "FR - We cannot answer questions from the public. To reach a government service, visit"
+      "text": "Nous ne pouvons pas répondre aux questions du public. Pour joindre un service gouvernemental, consultez les"
     },
     "errors": {
       "generic": "Une erreur s'est produite lors de l'envoi de votre message. Veuillez réessayer.",
@@ -129,16 +129,16 @@
     },
     "issueTypeLabel": "Type de problème",
     "issueTypeOptions": {
-      "mfaIssue": "FR - Verification method",
+      "mfaIssue": "Méthode de vérification",
       "other": "Autre",
-      "passwordReset": "FR - Password problem",
+      "passwordReset": "Problème de mot de passe",
       "placeholder": "Sélectionnez une option",
-      "signUpIssue": "FR - Creating account"
+      "signUpIssue": "Création de compte"
     },
     "labels": {
-      "email": "FR - Your email",
-      "fullName": "FR - Your name",
-      "issueType": "FR - How can we help?",
+      "email": "Votre adresse courriel",
+      "fullName": "Votre nom",
+      "issueType": "Comment pouvons-nous vous aider?",
       "message": "Message"
     },
     "success": {
