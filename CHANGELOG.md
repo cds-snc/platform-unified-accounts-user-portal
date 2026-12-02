@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.10.1](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.0...v1.10.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* add password reset translations ([#692](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/692)) ([6661b62](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/6661b624879358d8cae22534e2ab0cc6287b32ab))
+* define allowed host as an environment variable ([#693](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/693)) ([7ef736d](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/7ef736db51fcbecbec5405466be6dbc7a1f09593))
+* **deps:** update all patch dependencies ([#688](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/688)) ([d35de82](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/d35de82b2d7f2cd1825c9304ff3ff103ec313b2f))
+* untranslated content upon language switcher toggle ([#630](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/630)) ([b284236](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/b28423624c7bdc436c3d7de9d4df6bc332095233))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#691](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/691)) ([05bd86e](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/05bd86eee2b93c31ea07cf2f025bd98c1f31dedd))
+* **deps:** lock file maintenance ([#697](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/697)) ([bffb7ea](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/bffb7ea485b7f02a7f2eb8420620cc8c7244f7f5))
+* **deps:** update all minor dependencies ([#689](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/689)) ([ac09c8c](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/ac09c8c02175b0f37b3e90ed9c82d6720e47d31e))
+* **deps:** update all minor dependencies ([#695](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/695)) ([44083af](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/44083af3d78b517f5bc52a13bf9b2fa416dd05c3))
+* **deps:** update all non-major github action dependencies ([#696](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/696)) ([918b33b](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/918b33b6c466fdfb6b6698074df0880c238dc9af))
+* **deps:** update all patch dependencies ([#694](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/694)) ([d0965f4](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/d0965f42b58c716eb80a88c8ee31e8991c6815e9))
+* **deps:** update dependency prettier to v3.10.1 ([#690](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/690)) ([5f417b8](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/5f417b8c5a0b7818bd820f4b882b2f8e13c068e9))
+
 ## [1.10.0](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.9.0...v1.10.0) (2026-11-17)
 
 
