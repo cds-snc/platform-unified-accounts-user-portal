@@ -143,6 +143,9 @@ export function ContactUsForm({ siteKey }: { siteKey: string }) {
 
   return (
     <div>
+      <p className="mb-6">
+        {t("description.text")} <a href={t("description.linkUrl")}>{t("description.link")}</a>.
+      </p>
       {state.success ? (
         <Alert
           type={ErrorStatus.SUCCESS}

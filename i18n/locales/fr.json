@@ -118,23 +118,27 @@
     "title": "Plateforme GC"
   },
   "contact-us": {
-    "description": "Vous avez une question ou besoin d'aide? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.",
+    "description": {
+      "link": "FR - Government of Canada contacts",
+      "linkUrl": "https://www.canada.ca/fr/contact.html",
+      "text": "FR - We cannot answer questions from the public. To reach a government service, visit"
+    },
     "errors": {
       "generic": "Une erreur s'est produite lors de l'envoi de votre message. Veuillez réessayer.",
       "submitFailed": "Échec de l'envoi du message. Veuillez réessayer."
     },
     "issueTypeLabel": "Type de problème",
     "issueTypeOptions": {
-      "mfaIssue": "L'authentification à deux facteurs est manquante ou ne fonctionne pas",
+      "mfaIssue": "FR - Verification method",
       "other": "Autre",
-      "passwordReset": "Impossible de réinitialiser le mot de passe",
+      "passwordReset": "FR - Password problem",
       "placeholder": "Sélectionnez une option",
-      "signUpIssue": "Impossible de s'inscrire"
+      "signUpIssue": "FR - Creating account"
     },
     "labels": {
-      "email": "Adresse courriel",
-      "fullName": "Nom complet",
-      "issueType": "À quoi votre problème est-il lié?",
+      "email": "FR - Your email",
+      "fullName": "FR - Your name",
+      "issueType": "FR - How can we help?",
       "message": "Message"
     },
     "success": {
