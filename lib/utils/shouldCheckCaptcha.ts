@@ -1,13 +1,24 @@
-/**
- * Avoid running hCAPTCHA in local development.
- * Testing locally is possible but is not trivial but can be done by. Test on the PR env for instead.
- *
- * Local testing involves:
- * 1) Add the hCAPTCHA test and fail keys to .env (see hCAPTCHA docs)
- * 2) Add a new portal host mapped to localhost to your /etc/hosts file
- * 3) Configure the app to allow/trust this new host
- * 4) Hard code shouldCheckCaptcha to true
- * 5) Test a successful/pass hCAPTCHA as is. For a fail, hardcode the hCAPTCHA fail key in the hcaptcha lib
- * 6) Access the portal from the new host and test
- */
-export const shouldCheckCaptcha = () => process.env.NODE_ENV !== "development";
+import { cookies } from "next/headers";
+
+import { SITES } from "@root/constants/site-config";
+import { getAppHostname, isValidAppHost } from "@lib/server/host";
+
+import "server-only";
+
+export async function shouldCheckCaptcha(): Promise<boolean> {
+  if (process.env.NODE_ENV === "development") return false;
+
+  // fail-safe: if APP_HOST is missing or malformed, keep hCaptcha enabled rather than allowing a bypass
+  if (!isValidAppHost()) return true;
+
+  const hostname = getAppHostname();
+  const isStaging = hostname === new URL(SITES.authStaging.baseUrl).hostname;
+  const isPrReview =
+    process.env.PR_REVIEW === "true" && hostname.endsWith(".lambda-url.ca-central-1.on.aws");
+
+  // Production, unknown hosts, and unflagged Lambda deployments all get verification
+  if (!isStaging && !isPrReview) return true;
+
+  // Only on staging/PR, the cookie opts this browser session into hCaptcha verification
+  return (await cookies()).get("hcaptcha-test")?.value === "on";
+}

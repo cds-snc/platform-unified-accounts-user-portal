@@ -55,7 +55,9 @@ describe("UserNameForm", () => {
     vi.stubEnv("NODE_ENV", "development");
     const execute = vi.fn();
     vi.mocked(useHCaptcha).mockReturnValue({ captcha: null, execute, reset: vi.fn() });
-    const { getByLabelText, getByRole } = render(<UserNameForm siteKey="" requestId="req-123" />);
+    const { getByLabelText, getByRole } = render(
+      <UserNameForm siteKey="" requestId="req-123" captchaEnabled={false} />
+    );
 
     await userEvent.type(getByLabelText(/form\.label/i), "person@canada.ca");
     await userEvent.click(getByRole("button", { name: "common:button.continue" }));

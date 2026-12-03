@@ -84,7 +84,7 @@ describe("SetRegisterPasswordForm", () => {
     vi.stubEnv("NODE_ENV", "development");
     const execute = vi.fn();
     vi.mocked(useHCaptcha).mockReturnValue({ captcha: null, execute, reset: vi.fn() });
-    render(<SetRegisterPasswordForm {...baseProps} siteKey="" />);
+    render(<SetRegisterPasswordForm {...baseProps} siteKey="" captchaEnabled={false} />);
 
     await userEvent.click(screen.getByRole("button", { name: "trigger-password-submit" }));
 

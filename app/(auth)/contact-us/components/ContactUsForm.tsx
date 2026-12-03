@@ -11,7 +11,6 @@ import { useHCaptcha } from "@gcforms/hcaptcha/client";
  *--------------------------------------------*/
 import { getSafeErrorMessage } from "@lib/safeErrorMessage";
 import { cn } from "@lib/utils";
-import { shouldCheckCaptcha } from "@lib/utils/shouldCheckCaptcha";
 import { CONTACT_US_ISSUE_TYPES, ISSUE_TYPE_I18N_KEYS } from "@lib/validation/contactUsIssueTypes";
 import { validateContactForm } from "@lib/validation/validationSchemas";
 import {
@@ -44,7 +43,13 @@ type FormState = {
   };
 };
 
-export function ContactUsForm({ siteKey }: { siteKey: string }) {
+export function ContactUsForm({
+  siteKey,
+  captchaEnabled = true,
+}: {
+  siteKey: string;
+  captchaEnabled?: boolean;
+}) {
   const {
     t,
     i18n: { language },
@@ -62,7 +67,6 @@ export function ContactUsForm({ siteKey }: { siteKey: string }) {
   };
   const submissionInProgress = useRef(false);
 
-  const captchaEnabled = shouldCheckCaptcha();
   const { captcha, execute, reset } = useHCaptcha({ siteKey, enabled: captchaEnabled });
 
   const handleSubmit = async (previousState: FormState, formData: FormData): Promise<FormState> => {

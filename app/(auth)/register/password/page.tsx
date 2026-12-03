@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
  * Internal Aliases
  *--------------------------------------------*/
 import { logMessage } from "@lib/logger";
+import { shouldCheckCaptcha } from "@lib/utils/shouldCheckCaptcha";
 import { getPasswordComplexitySettings } from "@lib/zitadel";
 import { AuthPanel } from "@components/auth/AuthPanel";
 
@@ -34,6 +35,7 @@ export default async function Page() {
       <PasswordPageClient
         passwordComplexitySettings={passwordComplexitySettings}
         siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""}
+        captchaEnabled={await shouldCheckCaptcha()}
       />
     </AuthPanel>
   );

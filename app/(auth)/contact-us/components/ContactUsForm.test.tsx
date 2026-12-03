@@ -54,7 +54,7 @@ describe("ContactUsForm", () => {
     vi.stubEnv("NODE_ENV", "development");
     const execute = vi.fn();
     vi.mocked(useHCaptcha).mockReturnValue({ captcha: null, execute, reset: vi.fn() });
-    render(<ContactUsForm siteKey="" />);
+    render(<ContactUsForm siteKey="" captchaEnabled={false} />);
 
     await userEvent.type(screen.getByLabelText(/labels.fullName/i), "Test User");
     await userEvent.type(screen.getByLabelText(/labels.email/i), "test@canada.ca");

@@ -19,9 +19,14 @@ import { SetRegisterPasswordForm } from "./components/SetRegisterPasswordForm";
 type Props = {
   passwordComplexitySettings: PasswordComplexitySettings;
   siteKey: string;
+  captchaEnabled?: boolean;
 };
 
-export function PasswordPageClient({ passwordComplexitySettings, siteKey }: Props) {
+export function PasswordPageClient({
+  passwordComplexitySettings,
+  siteKey,
+  captchaEnabled = true,
+}: Props) {
   const router = useRouter();
   const { registrationData, isHydrated } = useRegistration();
 
@@ -41,6 +46,7 @@ export function PasswordPageClient({ passwordComplexitySettings, siteKey }: Prop
   return (
     <SetRegisterPasswordForm
       siteKey={siteKey}
+      captchaEnabled={captchaEnabled}
       passwordComplexitySettings={passwordComplexitySettings}
       email={registrationData?.email ?? ""}
       firstname={registrationData?.firstname ?? ""}

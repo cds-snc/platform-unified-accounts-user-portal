@@ -10,7 +10,6 @@ import { useHCaptcha } from "@gcforms/hcaptcha/client";
  * Internal Aliases
  *--------------------------------------------*/
 import { getSafeErrorMessage } from "@lib/safeErrorMessage";
-import { shouldCheckCaptcha } from "@lib/utils/shouldCheckCaptcha";
 import { validateUsername } from "@lib/validation/validationSchemas";
 import {
   getError,
@@ -33,6 +32,7 @@ import { submitUserNameForm } from "../actions";
 type Props = {
   requestId?: string;
   siteKey: string;
+  captchaEnabled?: boolean;
 };
 
 type FormState = {
@@ -44,10 +44,9 @@ type FormState = {
   validationErrors?: ValidationErrorKey[];
 };
 
-export const UserNameForm = ({ requestId, siteKey }: Props) => {
+export const UserNameForm = ({ requestId, siteKey, captchaEnabled = true }: Props) => {
   const { t } = useTranslation(["start", "common", "error", "password"]);
   const genericErrorMessage = t("title", { ns: "error" });
-  const captchaEnabled = shouldCheckCaptcha();
   const { captcha, execute, reset } = useHCaptcha({ siteKey, enabled: captchaEnabled });
 
   const localFormAction = async (

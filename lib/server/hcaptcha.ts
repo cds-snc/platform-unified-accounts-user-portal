@@ -21,7 +21,7 @@ async function getClientIp(): Promise<string | undefined> {
 }
 
 export async function verifyFormCaptcha(token: string) {
-  if (!shouldCheckCaptcha()) {
+  if (!(await shouldCheckCaptcha())) {
     return { verified: true as const };
   }
 
