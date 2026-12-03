@@ -13,7 +13,7 @@ vi.mock("@lib/cookies", () => ({
 }));
 
 vi.mock("@lib/server/host", () => ({
-  getOriginalHost: vi.fn().mockResolvedValue("idp.example"),
+  getAppHostname: vi.fn(() => "idp.example"),
 }));
 
 vi.mock("@lib/service", () => ({

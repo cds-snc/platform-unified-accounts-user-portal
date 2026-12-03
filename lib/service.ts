@@ -18,7 +18,7 @@ import { readFileSync } from "node:fs";
 import { createServerTransport } from "../lib/zitadel";
 
 import { logMessage } from "./logger";
-import { getServiceUrlFromHeaders } from "./service-url";
+import { getServiceUrl } from "./service-url";
 
 const ServiceClass = {
   IdentityProviderService,
@@ -45,7 +45,7 @@ if (process.env.ZITADEL_SERVICE_USER_TOKEN) {
 const services: Record<string, Client<Services>> = {};
 export const getServiceForHost = async <S extends keyof typeof ServiceClass>(service: S) => {
   if (!services[service]) {
-    const { serviceUrl } = await getServiceUrlFromHeaders();
+    const { serviceUrl } = await getServiceUrl();
     const transport = createServerTransport(token, serviceUrl);
     services[service] = createClientFor(ServiceClass[service])(transport);
   }

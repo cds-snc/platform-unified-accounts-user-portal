@@ -34,5 +34,5 @@ export async function GET(request: NextRequest) {
       });
   }
 
-  return NextResponse.redirect(constructUrl(request, path));
+  return NextResponse.redirect(constructUrl(path));
 }

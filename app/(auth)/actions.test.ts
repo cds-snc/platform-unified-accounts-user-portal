@@ -64,7 +64,7 @@ vi.mock("@lib/oidc", () => ({
 }));
 
 vi.mock("@lib/service-url", () => ({
-  getServiceUrlFromHeaders: vi.fn(),
+  getServiceUrl: vi.fn(),
 }));
 
 vi.mock("@lib/validation/validationSchemas", () => ({
