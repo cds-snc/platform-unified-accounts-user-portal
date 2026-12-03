@@ -3,6 +3,7 @@ import { verifyHCaptchaToken } from "@gcforms/hcaptcha/server";
 import { isIP } from "node:net";
 
 import { logMessage } from "@lib/logger";
+import { shouldCheckCaptcha } from "@lib/utils/shouldCheckCaptcha";
 
 import "server-only";
 
@@ -20,6 +21,10 @@ async function getClientIp(): Promise<string | undefined> {
 }
 
 export async function verifyFormCaptcha(token: string) {
+  if (!shouldCheckCaptcha()) {
+    return { verified: true as const };
+  }
+
   return verifyHCaptchaToken(token, {
     secret: process.env.HCAPTCHA_SECRET,
     siteKey: process.env.HCAPTCHA_SITE_KEY,

@@ -1,7 +1,7 @@
 import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { validateAccount } from "@lib/validation/validationSchemas";
 import { useTranslation } from "@i18n";
@@ -49,6 +49,8 @@ vi.mock("@components/auth/password-validation/PasswordValidationForm", () => ({
 }));
 
 describe("SetRegisterPasswordForm", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   const baseProps = {
     siteKey: "site-key",
     passwordComplexitySettings: {} as never,
@@ -76,6 +78,21 @@ describe("SetRegisterPasswordForm", () => {
         email: "person@canada.ca",
       },
     } as never);
+  });
+
+  it("submits without executing CAPTCHA in development", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const execute = vi.fn();
+    vi.mocked(useHCaptcha).mockReturnValue({ captcha: null, execute, reset: vi.fn() });
+    render(<SetRegisterPasswordForm {...baseProps} siteKey="" />);
+
+    await userEvent.click(screen.getByRole("button", { name: "trigger-password-submit" }));
+
+    await waitFor(() => {
+      expect(registerUser).toHaveBeenCalledWith(expect.objectContaining({ captchaToken: "" }));
+    });
+    expect(useHCaptcha).toHaveBeenCalledWith({ siteKey: "", enabled: false });
+    expect(execute).not.toHaveBeenCalled();
   });
 
   it("registers user on successful submission", async () => {

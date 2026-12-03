@@ -17,6 +17,32 @@ describe("verifyFormCaptcha", () => {
 
   afterEach(() => vi.unstubAllEnvs());
 
+  it("skips verification in development", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+
+    await expect(verifyFormCaptcha("")).resolves.toEqual({ verified: true });
+    expect(verifyHCaptchaToken).not.toHaveBeenCalled();
+    expect(headers).not.toHaveBeenCalled();
+  });
+
+  it.each(["production", "test"])(
+    "still verifies and rejects missing tokens in %s",
+    async (mode) => {
+      vi.stubEnv("NODE_ENV", mode);
+      vi.mocked(headers).mockResolvedValue({ get: () => "111.111.111.111" } as never);
+      vi.mocked(verifyHCaptchaToken).mockResolvedValue({
+        verified: false,
+        reason: "missing-token",
+      });
+
+      await expect(verifyFormCaptcha("")).resolves.toEqual({
+        verified: false,
+        reason: "missing-token",
+      });
+      expect(verifyHCaptchaToken).toHaveBeenCalled();
+    }
+  );
+
   it.each([
     ["111.111.111.111, 222.222.222.222", "222.222.222.222"],
     ["2001:db8::1", "2001:db8::1"],

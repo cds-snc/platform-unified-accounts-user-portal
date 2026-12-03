@@ -1,7 +1,7 @@
 import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { validateUsername } from "@lib/validation/validationSchemas";
 import { useTranslation } from "@i18n/client";
@@ -30,6 +30,8 @@ vi.mock("../actions", () => ({
 }));
 
 describe("UserNameForm", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   const router = {
     push: vi.fn(),
   };
@@ -47,6 +49,26 @@ describe("UserNameForm", () => {
     } as never);
 
     vi.mocked(validateUsername).mockResolvedValue({ success: true } as never);
+  });
+
+  it("submits without executing CAPTCHA in development", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const execute = vi.fn();
+    vi.mocked(useHCaptcha).mockReturnValue({ captcha: null, execute, reset: vi.fn() });
+    const { getByLabelText, getByRole } = render(<UserNameForm siteKey="" requestId="req-123" />);
+
+    await userEvent.type(getByLabelText(/form\.label/i), "person@canada.ca");
+    await userEvent.click(getByRole("button", { name: "common:button.continue" }));
+
+    await vi.waitFor(() => {
+      expect(submitUserNameForm).toHaveBeenCalledWith({
+        captchaToken: "",
+        loginName: "person@canada.ca",
+        requestId: "req-123",
+      });
+    });
+    expect(useHCaptcha).toHaveBeenCalledWith({ siteKey: "", enabled: false });
+    expect(execute).not.toHaveBeenCalled();
   });
 
   it("renders username field and continue button", () => {

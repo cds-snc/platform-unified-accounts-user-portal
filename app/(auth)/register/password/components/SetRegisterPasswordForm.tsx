@@ -6,6 +6,7 @@ import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { PasswordComplexitySettings } from "@zitadel/proto/zitadel/settings/v2/password_settings_pb";
 
 import { getSafeErrorMessageFromKey } from "@lib/safeErrorMessage";
+import { shouldCheckCaptcha } from "@lib/utils/shouldCheckCaptcha";
 /*--------------------------------------------*
  * Internal Aliases
  *--------------------------------------------*/
@@ -40,7 +41,8 @@ export function SetRegisterPasswordForm({
   const { t } = useTranslation(["password", "register"]);
 
   const [error, setError] = useState("");
-  const { captcha, execute, reset } = useHCaptcha({ siteKey });
+  const captchaEnabled = shouldCheckCaptcha();
+  const { captcha, execute, reset } = useHCaptcha({ siteKey, enabled: captchaEnabled });
 
   const successCallback = async ({ password }: { password: string }) => {
     // Validate account data again to be safe
@@ -53,7 +55,9 @@ export function SetRegisterPasswordForm({
     }
 
     try {
-      const captchaResult = await execute();
+      const captchaResult = captchaEnabled
+        ? await execute()
+        : { verified: true as const, token: "" };
       if (!captchaResult.verified) {
         setError("captchaFailed");
         return;

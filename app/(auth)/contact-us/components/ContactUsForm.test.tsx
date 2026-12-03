@@ -1,7 +1,7 @@
 import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useTranslation } from "@i18n";
 import { toast } from "@components/ui/toast/Toast";
@@ -38,6 +38,8 @@ vi.mock("@components/ui/toast/Toast", () => ({
 }));
 
 describe("ContactUsForm", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(useTranslation).mockReturnValue(createTranslationStub() as never);
@@ -46,6 +48,27 @@ describe("ContactUsForm", () => {
       execute: vi.fn().mockResolvedValue({ verified: true, token: "captcha-token" }),
       reset: vi.fn(),
     });
+  });
+
+  it("submits without executing CAPTCHA in development", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const execute = vi.fn();
+    vi.mocked(useHCaptcha).mockReturnValue({ captcha: null, execute, reset: vi.fn() });
+    render(<ContactUsForm siteKey="" />);
+
+    await userEvent.type(screen.getByLabelText(/labels.fullName/i), "Test User");
+    await userEvent.type(screen.getByLabelText(/labels.email/i), "test@canada.ca");
+    await userEvent.selectOptions(screen.getByLabelText(/labels.issueType/i), "other");
+    await userEvent.type(screen.getByLabelText(/labels.message/i), "Hello there");
+    await userEvent.click(screen.getByRole("button"));
+
+    await waitFor(() => {
+      expect(submitContactFormAction).toHaveBeenCalledWith(
+        expect.objectContaining({ captchaToken: "" })
+      );
+    });
+    expect(useHCaptcha).toHaveBeenCalledWith({ siteKey: "", enabled: false });
+    expect(execute).not.toHaveBeenCalled();
   });
 
   it("renders all form fields", () => {
