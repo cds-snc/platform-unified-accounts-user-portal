@@ -31,6 +31,7 @@ export const generateCSP = (): { csp: string; nonce: string } => {
     img-src 'self' blob: data:;
     font-src 'self';
     object-src 'none';
+    worker-src 'self';
     base-uri 'self';
     form-action 'self';
     frame-src hcaptcha.com *.hcaptcha.com;
