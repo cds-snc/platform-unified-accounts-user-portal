@@ -19,7 +19,7 @@
     "errors": {},
     "mfaAuthentication": {
       "addlMethods": "Ajouter une autre méthode",
-      "authenticatorApp": "Appli d'authentification (p. ex., Google/Microsoft authenticator, Authy",
+      "authenticatorApp": "Appli d'authentification",
       "confirmRemove": {
         "cancel": "Annuler",
         "confirm": "Supprimer",

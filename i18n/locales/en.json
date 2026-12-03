@@ -18,7 +18,7 @@
     },
     "mfaAuthentication": {
       "addlMethods": "Add another method",
-      "authenticatorApp": "Authenticator App (e.g Google/Microsoft authenticator, Authy)",
+      "authenticatorApp": "Authenticator app",
       "confirmRemove": {
         "cancel": "Cancel",
         "confirm": "Remove",
