@@ -117,23 +117,27 @@
     "title": "GC Platform"
   },
   "contact-us": {
-    "description": "Have a question or need help? Fill out the form below and we will get back to you as soon as possible.",
+    "description": {
+      "link": "Government of Canada contacts",
+      "linkUrl": "https://www.canada.ca/en/contact.html",
+      "text": "We cannot answer questions from the public. To reach a government service, visit"
+    },
     "errors": {
       "generic": "Something went wrong sending your message. Please try again.",
       "submitFailed": "Failed to send message. Please try again."
     },
     "issueTypeLabel": "Issue type",
     "issueTypeOptions": {
-      "mfaIssue": "Second factor authentication is missing or not working",
+      "mfaIssue": "Verification method",
       "other": "Other",
-      "passwordReset": "Unable to reset password",
+      "passwordReset": "Password problem",
       "placeholder": "Select an option",
-      "signUpIssue": "Unable to sign up"
+      "signUpIssue": "Creating account"
     },
     "labels": {
-      "email": "Email address",
-      "fullName": "Full name",
-      "issueType": "What is your issue related to?",
+      "email": "Your email",
+      "fullName": "Your name",
+      "issueType": "How can we help?",
       "message": "Message"
     },
     "success": {
