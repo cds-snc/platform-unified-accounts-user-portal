@@ -6,7 +6,7 @@
   "acceptTOU": {
     "cancel": "Cancel",
     "continue": "Agree",
-    "title": "GC Platform terms of use"
+    "title": "Read and agree to the GC Platform terms of use"
   },
   "accessibility": {
     "title": "Accessibility"
@@ -251,8 +251,8 @@
         "code": "This field is required"
       },
       "submit": "Continue",
-      "title": "Set up two-factor authentication",
-      "totpRegisterDescription": "Scan the QR Code or navigate to the URL link."
+      "title": "Set up multi-factor authentication",
+      "totpRegisterDescription": "To scan the QR code, use an authenticator app, such as Microsoft Authenticator or Google Authenticator."
     },
     "verify": {
       "authAppTitle": "Use authentication app",

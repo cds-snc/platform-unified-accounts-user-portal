@@ -6,7 +6,7 @@
   "acceptTOU": {
     "cancel": "Annuler",
     "continue": "Accepter",
-    "title": "Conditions d’utilisation de Plateforme GC"
+    "title": "Lisez et acceptez les conditions d’utilisation de Plateforme GC"
   },
   "accessibility": {
     "title": "Accessibilité"
@@ -252,8 +252,8 @@
         "code": "Ce champ est obligatoire"
       },
       "submit": "Continuer",
-      "title": "Configurer l'authentification à deux facteurs",
-      "totpRegisterDescription": "Scannez le code QR ou accédez au lien URL."
+      "title": "Configurer l'authentification multifactorielle",
+      "totpRegisterDescription": "Pour balayer le code QR, utilisez une application d'authentification, telle que Microsoft Authenticator ou Google Authenticator."
     },
     "verify": {
       "authAppTitle": "Utilisez l'application d'authentification",
