@@ -21,6 +21,12 @@ describe("generateCSP", () => {
     expect(first.nonce).not.toBe(second.nonce);
   });
 
+  it("restricts worker-src to self so it does not fall back to script-src 'strict-dynamic'", () => {
+    const { csp } = generateCSP();
+
+    expect(csp).toContain("worker-src 'self';");
+  });
+
   describe("production mode (NODE_ENV !== 'development')", () => {
     it("includes nonce in script-src", () => {
       vi.stubEnv("NODE_ENV", "production");

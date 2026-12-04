@@ -379,11 +379,12 @@
     }
   },
   "privacy-policy": {
-    "title": "Privacy Notice for Staff Using Canadian Digital Services’ Single Sign-On"
+    "title": "Privacy Notice for staff using GC Platform"
   },
   "register": {
     "closed": {
-      "description": "For questions, contact us.",
+      "description": "For questions,",
+      "link": "contact us",
       "title": "If you have a GC Forms account, soon we'll invite you to join GC Platform"
     },
     "description": "We’re asking for this information as we’re transferring all GC Forms accounts to a new authentication provider.",

@@ -352,7 +352,7 @@
     },
     "reset": {
       "description": "Réinitialisez votre mot de passe pour continuer à utiliser votre compte.",
-      "emailSent": "FR - If an account exists for this email address, we sent a link to reset your password. The link will expire in 15 minutes.",
+      "emailSent": "Si un compte existe pour cette adresse courriel, nous avons envoyé un lien pour réinitialiser votre mot de passe. Le lien expirera dans 15 minutes.",
       "errors": {
         "couldNotSetPassword": "Le mot de passe n'a pas pu être défini.",
         "couldNotVerifyPassword": "Le mot de passe n'a pas pu être vérifié.",
@@ -362,14 +362,14 @@
         "confirmationCode": "Code de confirmation"
       },
       "sent": {
-        "checkEmail": "FR - Check your email",
-        "linkExpires": "FR - The link expires in 15 minutes.",
-        "resendLink": "FR - Re-send link",
-        "resendRequested": "FR - A new reset link has been sent."
+        "checkEmail": "Vérifiez votre courriel",
+        "linkExpires": "Le lien expire dans 15 minutes.",
+        "resendLink": "Renvoyer le lien",
+        "resendRequested": "Un nouveau lien de réinitialisation a été envoyé."
       },
       "start": {
-        "description": "FR - We'll send a reset link if your email has a GC Platform account.",
-        "title": "FR - Enter your email address"
+        "description": "Nous enverrons un lien de réinitialisation si votre adresse courriel est associée à un compte Plateforme GC.",
+        "title": "Entrez votre adresse courriel"
       },
       "submit": "Continuer",
       "title": "Réinitialisez votre mot de passe",
@@ -388,11 +388,12 @@
     }
   },
   "privacy-policy": {
-    "title": "FR Privacy Notice for Staff Using Canadian Digital Services’ Single Sign-On"
+    "title": "Avis de confidentialité à l’intention du personnel utilisant Plateforme GC"
   },
   "register": {
     "closed": {
-      "description": "Pour toute question, contactez-nous",
+      "description": "Pour toute question,",
+      "link": "contactez-nous",
       "title": "Si vous avez un compte Formulaires GC, on vous invitera bientôt à vous inscrire à Plateforme GC"
     },
     "description": "Nous vous demandons ces informations car nous transférons tous les comptes GC Forms vers un nouveau fournisseur d'authentification.",
