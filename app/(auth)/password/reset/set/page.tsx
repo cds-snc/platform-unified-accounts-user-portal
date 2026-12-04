@@ -30,10 +30,11 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
   }
 
   return (
-    <AuthPanel titleI18nKey="password:reset.title"/>
+    <AuthPanel titleI18nKey="password:reset.title" descriptionI18nKey="none">
       <PasswordReset
         passwordComplexitySettings={passwordComplexitySettings}
         requestId={requestId}
       />
+    </AuthPanel>
   );
 }
