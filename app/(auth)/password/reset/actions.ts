@@ -57,9 +57,10 @@ export const submitUserNameForm = async (
 
   const captchaResult = await verifyFormCaptcha(command.captchaToken);
   if (!captchaResult.verified) {
-    logMessage.warn("hCaptcha verification failed for password reset");
-    const { t } = await serverTranslation("password");
-    return { error: t("password:errors.couldNotSendResetLink") };
+    logMessage.warn("hCaptcha verification failed for password reset.", {
+      reason: captchaResult.reason,
+    });
+    return { error: "captchaFailed" };
   }
 
   const requestId = validateRequestId(command.requestId);
