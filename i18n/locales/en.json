@@ -6,7 +6,7 @@
   "acceptTOU": {
     "cancel": "Cancel",
     "continue": "Agree",
-    "title": "GC Platform terms of use"
+    "title": "Read and agree to the GC Platform terms of use"
   },
   "accessibility": {
     "title": "Accessibility"
@@ -18,39 +18,39 @@
     },
     "mfaAuthentication": {
       "addlMethods": "Add another method",
-      "authenticatorApp": "Authenticator App (e.g Google/Microsoft authenticator, Authy)",
+      "authenticatorApp": "Authenticator app",
       "confirmRemove": {
         "cancel": "Cancel",
         "confirm": "Remove",
-        "message": "Are you sure you want to remove",
-        "title": "Remove verification"
+        "message": "Are you sure you want to remove:",
+        "title": "Remove verification method"
       },
       "errors": {
         "cannotRemoveSecurityKey": "Cannot remove security key. At least one authentication method must be configured.",
         "failedToRemoveAuthApp": "Failed to remove authenticator app.",
         "failedToRemoveSecurityKey": "Failed to remove security key."
       },
-      "minimumNum": "Minimum one other",
-      "noTwoFactor": "No two-factor authentication methods configured.",
+      "minimumNum": "At least one method",
+      "noTwoFactor": "No multifactor authentication methods configured.",
       "remove": "Remove",
       "securityKey": "Security key",
       "success": {
         "authAppRemoved": "Authenticator app was removed.",
         "keyRemoved": "Security key was removed."
       },
-      "title": "Other verification",
+      "title": "Verification methods",
       "unknownDevice": "Unknown device"
     },
     "navigation": {
       "account": "Account",
       "ariaLabel": "Account navigation",
       "product": "Product",
-      "title": "Settings"
+      "title": "Account settings"
     },
     "personalDetails": {
       "cannotBeChanged": "Cannot be changed",
       "change": "Change",
-      "contactSupport": "contact support",
+      "contactSupport": "contact us",
       "createNewAccount": "Create new account",
       "email": "Email",
       "emailAddress": "Email address",
@@ -77,7 +77,7 @@
   },
   "allSet": {
     "continueButton": "Continue{{app}}",
-    "description": "Your account is now secured with two-factor authentication.",
+    "description": "Your account is now secured with multifactor authentication.",
     "title": "You're all set!"
   },
   "beforeYouStart": {
@@ -159,7 +159,7 @@
   },
   "error": {
     "about": "About GC Platform",
-    "contact": "Contact Support",
+    "contact": "Contact us",
     "instructions": "Try again in a while.",
     "title": "There's a problem with our site"
   },
@@ -224,16 +224,16 @@
         "description": "(ex: Government-issued Yubikey)",
         "title": "Security key"
       },
-      "title": "Add a verification method"
+      "title": "Add verification method"
     },
-    "title": "Select a verification method",
+    "title": "Select verification method",
     "unavailable": {
       "link": "contact us",
       "text": "If your multifactor method is unavailable for any reason, please"
     },
     "verify": {
-      "description": "Choose one of the following authentication factors.",
-      "noResults": "No second factors available to set up.",
+      "description": "Choose one of the following verification methods.",
+      "noResults": "No multifactor verification methods are configured.",
       "title": "Verify your identity"
     }
   },
@@ -255,8 +255,8 @@
         "code": "This field is required"
       },
       "submit": "Continue",
-      "title": "Set up two-factor authentication",
-      "totpRegisterDescription": "Scan the QR Code or navigate to the URL link."
+      "title": "Set up multi-factor authentication",
+      "totpRegisterDescription": "To scan the QR code, use an authenticator app, such as Microsoft Authenticator or Google Authenticator."
     },
     "verify": {
       "authAppTitle": "Use authentication app",
@@ -329,7 +329,7 @@
         "description": "Provide your first name, last name, and email address to register.",
         "title": "Missing or invalid data"
       },
-      "passwordHint": "Your password should be hard to guess with:",
+      "passwordHint": "Your password must be hard to guess with:",
       "submit": "Continue",
       "title": "Set your password"
     },
@@ -354,7 +354,6 @@
       "verificationRequired": "User verification check required"
     },
     "reset": {
-      "description": "Reset your password to continue using your account.",
       "emailSent": "If an account exists for this email address, we sent a link to reset your password. The link will expire in 15 minutes.",
       "errors": {
         "couldNotSetPassword": "Could not set password",
@@ -404,7 +403,7 @@
       "action": "Send code",
       "hint": "We'll prompt you to enter the code and add a verification method",
       "item1": "You entered your GC email and chose a password",
-      "item2": "Next step: Send a code to your GC email address",
+      "item2": "Next: Send code to your GC email address",
       "pageTitle": "A few more steps",
       "title": "A few more steps to verify account"
     },
@@ -414,8 +413,7 @@
       "lastname": "Last name"
     },
     "password": {
-      "description": "We're asking for your information again because we're transferring all GC Forms accounts to a new authentication provider.",
-      "title": "Password creation"
+      "title": "Create password"
     },
     "terms": {
       "agreement": "By continuing, you accept the ",
@@ -483,14 +481,14 @@
         "verificationFailed": "Could not verify security key. Please try again."
       },
       "hint": "Give your key a name",
-      "label": "Security key name",
-      "placeholder": "ex: My security key",
+      "label": "Name your security key",
+      "placeholder": "Use a name that will help you identify it.",
       "submit": "Continue",
       "title": "Activate your key"
     },
     "verify": {
       "confirmation": {
-        "title": "To continue, Tap your security Key"
+        "title": "To continue, tap your security key."
       },
       "description": "Verify your account with your device.",
       "errors": {
@@ -503,12 +501,12 @@
         "verificationFailed": "An error occurred during security key verification"
       },
       "submit": "Continue",
-      "title": "Verify two-factor authentication",
+      "title": "Verify your identity with multi-factor authentication",
       "usePassword": "Use password"
     }
   },
   "verify": {
-    "description": "Please enter the code received by email. ",
+    "description": "Enter the code you received by email. ",
     "errors": {
       "couldNotResentEmail": "Could not resend verification email. Please try again.",
       "couldNotVerifyEmail": "Could not verify email",
@@ -519,9 +517,9 @@
     "label": "Security code",
     "newCode": "Send a new code",
     "sendingNewCode": "Sending new code...",
-    "sentNewCode": "New code sent!",
+    "sentNewCode": "New code sent.",
     "submit": "Continue",
-    "title": "Check your email for your account security code",
+    "title": "Check your email",
     "validation": {
       "length": "Must be 6 characters",
       "maxLength": "Security code must be {{maxLength}} characters or fewer.",

@@ -44,11 +44,11 @@ export const ConfirmDeleteMFADialog = ({
         <div>
           <p className="mb-6">{t("mfaAuthentication.confirmRemove.message")}</p>
           {mfaName === "totp" ? (
-            <p className="font-bold">{t("mfaAuthentication.authenticatorApp")}</p>
+            <p className="font-bold">{t("mfaAuthentication.authenticatorApp")}?</p>
           ) : (
             <p>
               <span className="font-bold">{t("mfaAuthentication.securityKey")}</span>
-              <span className="px-2">{mfaName}</span>
+              <span className="px-2">{mfaName}?</span>
             </p>
           )}
         </div>
