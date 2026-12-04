@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.10.2](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.1...v1.10.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* add link to Contact Us page ([#707](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/707)) ([af58928](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/af58928cbd830bdc8c57779f35fae28864708c4b))
+* add translations for missing French content ([#705](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/705)) ([9047fa3](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/9047fa36f74d3a0e8e87a125c9234d72a613b3ff))
+* Contact-Us New Page Content ([#701](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/701)) ([85ac330](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/85ac3302001d2607046e94fa74d8f77afd264c52))
+* **csp:** restrict worker-src to 'self' ([#703](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/703)) ([97f647b](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/97f647ba671757c5d7365e9302b5305f4cf1fa5f))
+
 ## [1.10.1](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.0...v1.10.1) (2026-12-01)
 
 
