@@ -12,15 +12,17 @@ export const getPasswordResetTemplate = (
   formResponse: `
 ${givenName}
 
-1. Visit [reset password link](${resetLink}) and choose your verification method. Use it to navigate to the reset password screen.
-1. GC Platform will ask for a code. Enter: **${resetCode}** 
+To reset your password:
+1. Visit the link and select your verification method: [reset password link](${resetLink})
+1. Follow the prompts. When we ask for a code, enter: **${resetCode}** 
 
 ---
 
 ${givenName}
 
-1. Visitez [le lien de réinitialisation du mot de passe](${resetLink}) et choisissez votre méthode de vérification. Utilisez-la pour accéder à l'écran de réinitialisation du mot de passe.
-1. Plateforme GC vous demandera un code. Saisissez : **${resetCode}** 
+Pour réinitialiser votre mot de passe :
+1. Suivez le lien, puis sélectionnez votre méthode de vérification : [le lien de réinitialisation du mot de passe](${resetLink})
+1. Suivez les instructions à l'écran. Lorsqu'on vous demandera un code, saisissez : **${resetCode}** 
 `,
 });
 
