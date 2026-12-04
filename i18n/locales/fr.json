@@ -375,7 +375,7 @@
         "maxLength": "Le code de confirmation doit comporter {{maxLength}} caractères au maximum.",
         "required": "Entrez le code de confirmation."
       }
-    },
+    }
   },
   "privacy-policy": {
     "title": "Avis de confidentialité à l’intention du personnel utilisant Plateforme GC"
