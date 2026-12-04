@@ -486,8 +486,8 @@
         "verificationFailed": "Impossible de vérifier la clé de sécurité. Veuillez réessayer."
       },
       "hint": "Donnez un nom à votre clé",
-      "label": "Nom de la clé de sécurité",
-      "placeholder": "ex : Ma clé de sécurité",
+      "label": "Nommez votre clé de sécurité",
+      "placeholder": "Utilisez un nom qui vous aidera à l'identifier.",
       "submit": "Continuer",
       "title": "Activez votre clé"
     },
@@ -522,9 +522,9 @@
     "label": "Code de sécurité",
     "newCode": "Envoyer un nouveau code",
     "sendingNewCode": "Envoi d'un nouveau code...",
-    "sentNewCode": "Nouveau code envoyé",
+    "sentNewCode": "Nouveau code envoyé.",
     "submit": "Continuer",
-    "title": "Vérifiez votre courriel pour le code de sécurité de votre compte",
+    "title": "Vérifiez votre courriel",
     "validation": {
       "length": "Doit contenir 6 caractères",
       "maxLength": "Le code de sécurité doit comporter {{maxLength}} caractères au maximum.",

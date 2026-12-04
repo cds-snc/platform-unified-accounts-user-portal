@@ -220,7 +220,7 @@
         "description": "(ex: Government-issued Yubikey)",
         "title": "Security key"
       },
-      "title": "Add a verification method"
+      "title": "Add verification method"
     },
     "title": "Select a verification method",
     "unavailable": {
@@ -477,8 +477,8 @@
         "verificationFailed": "Could not verify security key. Please try again."
       },
       "hint": "Give your key a name",
-      "label": "Security key name",
-      "placeholder": "ex: My security key",
+      "label": "Name your security key",
+      "placeholder": "Use a name that will help you identify it.",
       "submit": "Continue",
       "title": "Activate your key"
     },
@@ -513,9 +513,9 @@
     "label": "Security code",
     "newCode": "Send a new code",
     "sendingNewCode": "Sending new code...",
-    "sentNewCode": "New code sent!",
+    "sentNewCode": "New code sent.",
     "submit": "Continue",
-    "title": "Check your email for your account security code",
+    "title": "Check your email",
     "validation": {
       "length": "Must be 6 characters",
       "maxLength": "Security code must be {{maxLength}} characters or fewer.",
