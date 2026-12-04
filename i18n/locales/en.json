@@ -222,7 +222,7 @@
       },
       "title": "Add verification method"
     },
-    "title": "Select a verification method",
+    "title": "Select verification method",
     "unavailable": {
       "link": "contact us",
       "text": "If your multifactor method is unavailable for any reason, please"
