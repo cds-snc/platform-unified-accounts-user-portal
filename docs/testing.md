@@ -123,7 +123,7 @@ hCAPTCHA is off by default in Staging and PR deployments.
 Automation like Playwright is not possible with hCAPTCHA since it will be detected as suspicious and automatically fail. Making the success case not possible to test.
 
 hCAPTCHA is *always* on for production (and unknown deployments).
-Deployment identity comes from `APP_HOST`, not request headers. The cookie affects only that hostname and browser session. It cannot disable
+The app uses `APP_HOST`, not request headers. The cookie affects only that hostname and browser session. It cannot disable
 production verification or enable CAPTCHA in local development.
 
 To manually test hCAPTCHA on Staging and PR deployments:
