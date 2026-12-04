@@ -325,7 +325,7 @@
         "description": "Provide your first name, last name, and email address to register.",
         "title": "Missing or invalid data"
       },
-      "passwordHint": "Your password should be hard to guess with:",
+      "passwordHint": "Your password must be hard to guess with:",
       "submit": "Continue",
       "title": "Set your password"
     },
