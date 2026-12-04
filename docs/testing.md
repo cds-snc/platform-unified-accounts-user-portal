@@ -28,33 +28,6 @@ Global minimums are enforced during `pnpm test:coverage`:
 - `pnpm test:watch`: run tests in watch mode
 - `pnpm test:coverage`: generate coverage output
 
-## Manual hCaptcha Checks
-
-hCaptcha is off in local development. 
-Testing can be done locally but the setup is not trivial. 
-
-hCAPTCHA is off by default in Staging and PR deployments. 
-Automation like Playwright is not possible with hCAPTCHA since it will be detected as suspicious and automatically fail. Making the success case not possible to test.
-
-hCAPTCHA is *always* on for production (and unknown deployments).
-Deployment identity comes from `APP_HOST`, not request headers. The cookie affects only that hostname and browser session. It cannot disable
-production verification or enable CAPTCHA in local development.
-
-To manually test hCAPTCHA on Staging and PR deployments:
-Run this in the browser console, then reload the form before submitting:
-
-```js
-document.cookie = "hcaptcha-test=on; Path=/; Secure; SameSite=Lax";
-location.reload();
-```
-
-To restore the default bypass:
-
-```js
-document.cookie = "hcaptcha-test=; Path=/; Secure; SameSite=Lax; Max-Age=0";
-location.reload();
-```
-
 ## CI Expectations
 
 CI runs in `.github/workflows/ci.yml` and executes:
@@ -140,3 +113,30 @@ Use this workflow:
 - Password reset username action + form behavior
 
 As new auth flows are added, follow these same patterns to keep tests consistent.
+
+## Manual hCaptcha Checks
+
+hCaptcha is off in local development.
+Testing can be done locally but the setup is not trivial.
+
+hCAPTCHA is off by default in Staging and PR deployments. 
+Automation like Playwright is not possible with hCAPTCHA since it will be detected as suspicious and automatically fail. Making the success case not possible to test.
+
+hCAPTCHA is *always* on for production (and unknown deployments).
+Deployment identity comes from `APP_HOST`, not request headers. The cookie affects only that hostname and browser session. It cannot disable
+production verification or enable CAPTCHA in local development.
+
+To manually test hCAPTCHA on Staging and PR deployments:
+Run this in the browser console, then reload the form before submitting:
+
+```js
+document.cookie = "hcaptcha-test=on; Path=/; Secure; SameSite=Lax";
+location.reload();
+```
+
+To restore the default bypass:
+
+```js
+document.cookie = "hcaptcha-test=; Path=/; Secure; SameSite=Lax; Max-Age=0";
+location.reload();
+```
