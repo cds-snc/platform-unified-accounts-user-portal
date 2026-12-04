@@ -399,7 +399,7 @@
       "action": "Send code",
       "hint": "We'll prompt you to enter the code and add a verification method",
       "item1": "You entered your GC email and chose a password",
-      "item2": "Next step: Send a code to your GC email address",
+      "item2": "Next: Send code to your GC email address",
       "pageTitle": "A few more steps",
       "title": "A few more steps to verify account"
     },

@@ -408,7 +408,7 @@
       "action": "Envoyer le code",
       "hint": "On vous demandera de saisir le code de sécurité et d'ajouter une méthode de vérification",
       "item1": "Vous avez saisi votre adresse courriel du GC et choisi un mot de passe",
-      "item2": "Prochaine étape: Envoyer un code de sécurité à votre adresse courriel du GC",
+      "item2": " Étape suivante : Envoyer un code de sécurité à votre adresse courriel du GC",
       "pageTitle": "Prochaines étapes",
       "title": "Prochaines étapes pour vérifier votre compte"
     },
