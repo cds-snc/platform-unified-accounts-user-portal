@@ -493,7 +493,7 @@
     },
     "verify": {
       "confirmation": {
-        "title": "Pour continuer, appuyez sur votre clé de sécurité"
+        "title": "Pour continuer, appuyez sur votre clé de sécurité."
       },
       "description": "Vérifiez votre compte avec votre appareil.",
       "errors": {

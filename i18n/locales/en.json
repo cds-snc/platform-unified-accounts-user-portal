@@ -484,7 +484,7 @@
     },
     "verify": {
       "confirmation": {
-        "title": "To continue, Tap your security Key"
+        "title": "To continue, tap your security key."
       },
       "description": "Verify your account with your device.",
       "errors": {
