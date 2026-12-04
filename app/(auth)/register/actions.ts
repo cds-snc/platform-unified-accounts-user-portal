@@ -38,8 +38,10 @@ type RegisterUserCommand = {
 export async function registerUser(command: RegisterUserCommand) {
   const captchaResult = await verifyFormCaptcha(command.captchaToken);
   if (!captchaResult.verified) {
-    logMessage.warn("hCaptcha verification failed for registration");
-    return { error: "register:errors.couldNotCreateUser" };
+    logMessage.warn("hCaptcha verification failed for registration.", {
+      reason: captchaResult.reason,
+    });
+    return { error: "captchaFailed" };
   }
 
   if (process.env.OPEN_REGISTRATION !== "true") {
