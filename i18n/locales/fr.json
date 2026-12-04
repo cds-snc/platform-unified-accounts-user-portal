@@ -229,8 +229,8 @@
       "text": "Si votre méthode d'authentification multifacteur n'est pas disponible, pour quelque raison que ce soit, veuillez"
     },
     "verify": {
-      "description": "Choisissez l'un des facteurs d'authentification suivants.",
-      "noResults": "Aucun facteur secondaire disponible pour configuration.",
+      "description": "Choisissez l'une des méthodes de vérification suivantes.",
+      "noResults": "Aucune méthode de vérification multifactorielle n'est configurée.",
       "title": "Vérifiez votre identité"
     }
   },

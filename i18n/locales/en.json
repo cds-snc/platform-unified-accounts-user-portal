@@ -228,8 +228,8 @@
       "text": "If your multifactor method is unavailable for any reason, please"
     },
     "verify": {
-      "description": "Choose one of the following authentication factors.",
-      "noResults": "No second factors available to set up.",
+      "description": "Choose one of the following verification methods.",
+      "noResults": "No multifactor verification method set-up.",
       "title": "Verify your identity"
     }
   },
