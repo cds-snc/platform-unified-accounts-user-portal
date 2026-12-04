@@ -382,7 +382,8 @@
   },
   "register": {
     "closed": {
-      "description": "Pour toute question, contactez-nous.",
+      "description": "Pour toute question,",
+      "link": "contactez-nous",
       "title": "Si vous avez un compte Formulaires GC, on vous invitera bientôt à vous inscrire à Plateforme GC"
     },
     "description": "Nous vous demandons ces informations car nous transférons tous les comptes GC Forms vers un nouveau fournisseur d'authentification.",
