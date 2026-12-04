@@ -502,7 +502,7 @@
     }
   },
   "verify": {
-    "description": "Please enter the code received by email. ",
+    "description": "Enter the code you received by email. ",
     "errors": {
       "couldNotResentEmail": "Could not resend verification email. Please try again.",
       "couldNotVerifyEmail": "Could not verify email",

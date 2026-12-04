@@ -511,7 +511,7 @@
     }
   },
   "verify": {
-    "description": "Veuillez entrer le code reçu par courriel. ",
+    "description": "Veuillez entrer le code que vous avez reçu par courriel. ",
     "errors": {
       "couldNotResentEmail": "Le courriel de vérification n'a pas pu être renvoyé. Veuillez réessayer.",
       "couldNotVerifyEmail": "Problème de vérification du courriel",
