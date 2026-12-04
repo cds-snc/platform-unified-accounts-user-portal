@@ -30,7 +30,7 @@
         "failedToRemoveAuthApp": "Failed to remove authenticator app.",
         "failedToRemoveSecurityKey": "Failed to remove security key."
       },
-      "minimumNum": "Minimum one method",
+      "minimumNum": "At least one method",
       "noTwoFactor": "No multifactor authentication methods configured.",
       "remove": "Remove",
       "securityKey": "Security key",
