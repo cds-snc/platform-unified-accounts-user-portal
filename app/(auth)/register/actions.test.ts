@@ -113,13 +113,13 @@ describe("registration", () => {
     vi.mocked(verifyFormCaptcha).mockResolvedValue({ verified: false, reason: "invalid-response" });
 
     await expect(registerUser(openRegistrationCommand)).resolves.toEqual({
-      error: "register:errors.couldNotCreateUser",
+      error: "captchaFailed",
     });
     expect(addHumanUser).not.toHaveBeenCalled();
     expect(createSessionAndUpdateCookie).not.toHaveBeenCalled();
 
     vi.stubEnv("OPEN_REGISTRATION", "false");
-    await registerUser(inviteCommand);
+    await expect(registerUser(inviteCommand)).resolves.toEqual({ error: "captchaFailed" });
     expect(listUsers).not.toHaveBeenCalled();
     expect(setPassword).not.toHaveBeenCalled();
   });
