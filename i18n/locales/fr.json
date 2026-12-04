@@ -506,7 +506,7 @@
         "verificationFailed": "Une erreur s'est produite lors de la vérification de la clé de sécurité"
       },
       "submit": "Continuer",
-      "title": "Vérifiez l'authentification à deux facteurs",
+      "title": "Vérifiez votre identité avec l'authentification multifactorielle",
       "usePassword": "Utiliser le mot de passe"
     }
   },

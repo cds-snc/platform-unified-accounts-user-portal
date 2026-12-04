@@ -497,7 +497,7 @@
         "verificationFailed": "An error occurred during security key verification"
       },
       "submit": "Continue",
-      "title": "Verify two-factor authentication",
+      "title": "Verify your identity with multi-factor authentication",
       "usePassword": "Use password"
     }
   },
