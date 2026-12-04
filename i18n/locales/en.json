@@ -350,7 +350,6 @@
       "verificationRequired": "User verification check required"
     },
     "reset": {
-      "description": "Reset your password to continue using your account.",
       "emailSent": "If an account exists for this email address, we sent a link to reset your password. The link will expire in 15 minutes.",
       "errors": {
         "couldNotSetPassword": "Could not set password",
