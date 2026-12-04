@@ -23,7 +23,7 @@
       "confirmRemove": {
         "cancel": "Annuler",
         "confirm": "Supprimer",
-        "message": "Voulez-vous réellement supprimer",
+        "message": "Voulez-vous réellement supprimer :",
         "title": "Supprimer une méthode de vérification"
       },
       "errors": {

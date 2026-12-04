@@ -22,8 +22,8 @@
       "confirmRemove": {
         "cancel": "Cancel",
         "confirm": "Remove",
-        "message": "Are you sure you want to remove",
-        "title": "Remove verification"
+        "message": "Are you sure you want to remove:",
+        "title": "Remove verification method"
       },
       "errors": {
         "cannotRemoveSecurityKey": "Cannot remove security key. At least one authentication method must be configured.",
