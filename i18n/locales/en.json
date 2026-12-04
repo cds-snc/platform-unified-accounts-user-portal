@@ -382,7 +382,8 @@
   },
   "register": {
     "closed": {
-      "description": "For questions, contact us.",
+      "description": "For questions,",
+      "link": "contact us",
       "title": "If you have a GC Forms account, soon we'll invite you to join GC Platform"
     },
     "description": "We’re asking for this information as we’re transferring all GC Forms accounts to a new authentication provider.",
