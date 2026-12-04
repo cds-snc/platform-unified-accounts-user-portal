@@ -409,8 +409,7 @@
       "lastname": "Last name"
     },
     "password": {
-      "description": "We're asking for your information again because we're transferring all GC Forms accounts to a new authentication provider.",
-      "title": "Password creation"
+      "title": "Create password"
     },
     "terms": {
       "agreement": "By continuing, you accept the ",

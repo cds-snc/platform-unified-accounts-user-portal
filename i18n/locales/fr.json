@@ -418,8 +418,7 @@
       "lastname": "Nom de famille"
     },
     "password": {
-      "description": "Nous vous redemandons ces informations car nous transférons tous les comptes GC Forms vers un nouveau fournisseur d'authentification.",
-      "title": "Création du mot de passe"
+      "title": "Créer un mot de passe"
     },
     "terms": {
       "agreement": "En créant un compte, vous acceptez les ",
