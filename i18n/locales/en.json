@@ -45,7 +45,7 @@
       "account": "Account",
       "ariaLabel": "Account navigation",
       "product": "Product",
-      "title": "Settings"
+      "title": "Account settings"
     },
     "personalDetails": {
       "cannotBeChanged": "Cannot be changed",
