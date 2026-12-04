@@ -229,7 +229,7 @@
     },
     "verify": {
       "description": "Choose one of the following verification methods.",
-      "noResults": "No multifactor verification method set-up.",
+      "noResults": "No multifactor verification methods are configured.",
       "title": "Verify your identity"
     }
   },
