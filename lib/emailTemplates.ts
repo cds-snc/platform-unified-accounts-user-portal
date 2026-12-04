@@ -8,7 +8,7 @@ export const getPasswordResetTemplate = (
   resetCode: string,
   resetLink: string
 ): GCNotifyTemplate => ({
-  subject: "Reset password | Confirmer votre inscription",
+  subject: "Reset password | Réinitialiser votre mot de passe",
   formResponse: `
 ${givenName}
 
