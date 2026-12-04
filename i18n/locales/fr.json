@@ -16,7 +16,6 @@
       "password": "Mot de passe",
       "reset": "Réinitialiser ou modifier"
     },
-    "errors": {},
     "mfaAuthentication": {
       "addlMethods": "Ajouter une autre méthode",
       "authenticatorApp": "Appli d'authentification",
@@ -377,14 +376,6 @@
         "required": "Entrez le code de confirmation."
       }
     },
-    "set": {
-      "errors": {},
-      "labels": {},
-      "required": {}
-    },
-    "verify": {
-      "form": {}
-    }
   },
   "privacy-policy": {
     "title": "Avis de confidentialité à l’intention du personnel utilisant Plateforme GC"
