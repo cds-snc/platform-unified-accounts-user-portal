@@ -31,15 +31,15 @@
         "failedToRemoveAuthApp": "L'application d'authentification n'a pas pu être supprimée.",
         "failedToRemoveSecurityKey": "La clé de sécurité n'a pas pu être supprimée."
       },
-      "minimumNum": "Au moins une autre méthode",
-      "noTwoFactor": "Aucune méthode d'authentification à deux facteurs n'est configurée.",
+      "minimumNum": "Au moins une méthode",
+      "noTwoFactor": "Aucune méthode d'authentification multifactorielle n'est configurée.",
       "remove": "Supprimer",
       "securityKey": "Clé de sécurité",
       "success": {
         "authAppRemoved": "L'application d'authentification a été supprimée.",
         "keyRemoved": "La clé de sécurité a été supprimée."
       },
-      "title": "Autres méthodes de vérification",
+      "title": "Méthodes de vérification",
       "unknownDevice": "Appareil inconnu"
     },
     "navigation": {
@@ -51,7 +51,7 @@
     "personalDetails": {
       "cannotBeChanged": "Ne peut être modifiée",
       "change": "Modifier",
-      "contactSupport": "communiquer avec l'equipe de soutien",
+      "contactSupport": "nous contacter",
       "createNewAccount": "Créer un nouveau compte",
       "email": "Courriel",
       "emailAddress": "Adresse de courriel",

@@ -30,15 +30,15 @@
         "failedToRemoveAuthApp": "Failed to remove authenticator app.",
         "failedToRemoveSecurityKey": "Failed to remove security key."
       },
-      "minimumNum": "Minimum one other",
-      "noTwoFactor": "No two-factor authentication methods configured.",
+      "minimumNum": "Minimum one method",
+      "noTwoFactor": "No multifactor authentication methods configured.",
       "remove": "Remove",
       "securityKey": "Security key",
       "success": {
         "authAppRemoved": "Authenticator app was removed.",
         "keyRemoved": "Security key was removed."
       },
-      "title": "Other verification",
+      "title": "Verification methods",
       "unknownDevice": "Unknown device"
     },
     "navigation": {
@@ -50,7 +50,7 @@
     "personalDetails": {
       "cannotBeChanged": "Cannot be changed",
       "change": "Change",
-      "contactSupport": "contact support",
+      "contactSupport": "contact us",
       "createNewAccount": "Create new account",
       "email": "Email",
       "emailAddress": "Email address",
