@@ -43,8 +43,10 @@ export async function submitContactFormAction(
   const captchaResult = await verifyFormCaptcha(command.captchaToken);
 
   if (!captchaResult.verified) {
-    logMessage.warn("hCaptcha verification failed for contact form");
-    return genericErrorResponse;
+    logMessage.warn("hCaptcha verification failed for contact form", {
+      reason: captchaResult.reason,
+    });
+    return { error: "captchaFailed" };
   }
 
   const issueTypeLabel = t(ISSUE_TYPE_I18N_KEYS[issueType as ContactUsIssueType]);
