@@ -4,6 +4,7 @@
  * Framework and Third-Party
  *--------------------------------------------*/
 import { useActionState } from "react";
+import { useHCaptcha } from "@gcforms/hcaptcha/client";
 
 /*--------------------------------------------*
  * Internal Aliases
@@ -22,6 +23,7 @@ import { SubmitButtonAction } from "@components/ui/button/SubmitButton";
 import { Alert, ErrorStatus, Label, TextInput } from "@components/ui/form";
 import { ErrorMessage } from "@components/ui/form/ErrorMessage";
 import { ErrorSummary } from "@components/ui/form/ErrorSummary";
+import { CaptchaFail } from "@components/ui/form-captcha/CaptchaFail";
 
 /*--------------------------------------------*
  * Parent Relative
@@ -29,6 +31,8 @@ import { ErrorSummary } from "@components/ui/form/ErrorSummary";
 import { submitUserNameForm } from "../actions";
 type Props = {
   requestId?: string;
+  siteKey: string;
+  captchaEnabled?: boolean;
 };
 
 type FormState = {
@@ -40,9 +44,10 @@ type FormState = {
   validationErrors?: ValidationErrorKey[];
 };
 
-export const UserNameForm = ({ requestId }: Props) => {
+export const UserNameForm = ({ requestId, siteKey, captchaEnabled = true }: Props) => {
   const { t } = useTranslation(["start", "common", "error", "password"]);
   const genericErrorMessage = t("title", { ns: "error" });
+  const { captcha, execute, reset } = useHCaptcha({ siteKey, enabled: captchaEnabled });
 
   const localFormAction = async (
     previousState: FormState,
@@ -66,26 +71,40 @@ export const UserNameForm = ({ requestId }: Props) => {
       };
     }
 
-    const result = await submitUserNameForm({
-      loginName: username,
-      requestId,
-    }).catch(() => {
-      return {
-        error: "Internal Error",
-      };
-    });
+    try {
+      const captchaResult = captchaEnabled
+        ? await execute()
+        : { verified: true as const, token: "" };
+      if (!captchaResult.verified) {
+        return { formData: { username }, error: "captchaFailed" };
+      }
 
-    if (result && "error" in result && result.error) {
-      return {
-        ...previousState,
-        error: result.error,
-        formData: {
-          username: username,
-        },
-      };
+      const result = await submitUserNameForm({
+        captchaToken: captchaResult.token,
+        loginName: username,
+        requestId,
+      }).catch(() => {
+        return {
+          error: "Internal Error",
+        };
+      });
+
+      if (result && "error" in result && result.error) {
+        return {
+          ...previousState,
+          error: result.error,
+          formData: {
+            username: username,
+          },
+        };
+      }
+
+      return { formData: { username }, pending: true };
+    } catch {
+      return { formData: { username }, error: genericErrorMessage };
+    } finally {
+      reset();
     }
-
-    return { formData: { username }, pending: true };
   };
 
   const [rawState, formAction] = useActionState(localFormAction, {
@@ -100,8 +119,13 @@ export const UserNameForm = ({ requestId }: Props) => {
     validationErrors: translateValidationErrors(rawState.validationErrors, t),
   };
 
+  if (state.error === "captchaFailed") {
+    return <CaptchaFail />;
+  }
+
   return (
     <div>
+      {captcha}
       <ErrorSummary id="errorSummary" validationErrors={state.validationErrors} />
 
       {state.error && (

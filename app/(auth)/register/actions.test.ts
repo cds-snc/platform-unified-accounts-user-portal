@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { mockRedirect } from "@root/test/mocks/next/navigation";
 import { createSessionAndUpdateCookie } from "@lib/server/cookie";
+import { verifyFormCaptcha } from "@lib/server/hcaptcha";
 import { validateAccountWithPassword, validateCode } from "@lib/validation/validationSchemas";
 import { checkEmailVerification } from "@lib/verify-helper";
 import { addHumanUser, listUsers, setPassword, updateHuman, verifyInviteCode } from "@lib/zitadel";
@@ -11,6 +12,8 @@ import { setupServerActionContext } from "../../../test/helpers/serverAction";
 
 import { sendVerificationEmail } from "./verify/action";
 import { registerUser } from "./actions";
+
+vi.mock("@lib/server/hcaptcha", () => ({ verifyFormCaptcha: vi.fn() }));
 
 vi.mock("./verify/action", () => ({
   sendVerificationEmail: vi.fn(),
@@ -64,6 +67,7 @@ vi.mock("@lib/logger", () => ({
 
 describe("registration", () => {
   const openRegistrationCommand = {
+    captchaToken: "captcha-token",
     email: "person@canada.ca",
     firstName: "Person",
     lastName: "Example",
@@ -78,6 +82,7 @@ describe("registration", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(verifyFormCaptcha).mockResolvedValue({ verified: true, score: 0.5 });
     vi.stubEnv("OPEN_REGISTRATION", "true");
     setupServerActionContext();
 
@@ -102,6 +107,21 @@ describe("registration", () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
+  });
+
+  it("rejects registration before creating or updating users when CAPTCHA fails", async () => {
+    vi.mocked(verifyFormCaptcha).mockResolvedValue({ verified: false, reason: "invalid-response" });
+
+    await expect(registerUser(openRegistrationCommand)).resolves.toEqual({
+      error: "captchaFailed",
+    });
+    expect(addHumanUser).not.toHaveBeenCalled();
+    expect(createSessionAndUpdateCookie).not.toHaveBeenCalled();
+
+    vi.stubEnv("OPEN_REGISTRATION", "false");
+    await expect(registerUser(inviteCommand)).resolves.toEqual({ error: "captchaFailed" });
+    expect(listUsers).not.toHaveBeenCalled();
+    expect(setPassword).not.toHaveBeenCalled();
   });
 
   describe("OPEN_REGISTRATION switch", () => {
