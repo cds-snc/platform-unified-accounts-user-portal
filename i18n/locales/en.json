@@ -77,7 +77,7 @@
   },
   "allSet": {
     "continueButton": "Continue{{app}}",
-    "description": "Your account is now secured with two-factor authentication.",
+    "description": "Your account is now secured with multifactor authentication.",
     "title": "You're all set!"
   },
   "beforeYouStart": {

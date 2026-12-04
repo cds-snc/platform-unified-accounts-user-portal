@@ -78,7 +78,7 @@
   },
   "allSet": {
     "continueButton": "Continuer{{app}}",
-    "description": "Votre compte est maintenant sécurisé avec l'authentification à deux facteurs.",
+    "description": "Votre compte est maintenant sécurisé avec l'authentification multifactorielle.",
     "title": "Vous êtes prêt!"
   },
   "beforeYouStart": {
