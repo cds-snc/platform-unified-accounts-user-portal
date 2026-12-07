@@ -43,7 +43,13 @@ type FormState = {
   };
 };
 
-export function ContactUsForm({ siteKey }: { siteKey: string }) {
+export function ContactUsForm({
+  siteKey,
+  captchaEnabled = true,
+}: {
+  siteKey: string;
+  captchaEnabled?: boolean;
+}) {
   const {
     t,
     i18n: { language },
@@ -61,7 +67,7 @@ export function ContactUsForm({ siteKey }: { siteKey: string }) {
   };
   const submissionInProgress = useRef(false);
 
-  const { captcha, execute, reset } = useHCaptcha({ siteKey });
+  const { captcha, execute, reset } = useHCaptcha({ siteKey, enabled: captchaEnabled });
 
   const handleSubmit = async (previousState: FormState, formData: FormData): Promise<FormState> => {
     if (submissionInProgress.current) return previousState;
@@ -89,7 +95,9 @@ export function ContactUsForm({ siteKey }: { siteKey: string }) {
     const normalizedEntries = validationResult.output;
 
     try {
-      const captchaResult = await execute();
+      const captchaResult = captchaEnabled
+        ? await execute()
+        : { verified: true as const, token: "" };
 
       if (!captchaResult.verified) {
         reset();
@@ -138,7 +146,7 @@ export function ContactUsForm({ siteKey }: { siteKey: string }) {
   };
 
   if (state.error === "captchaFailed") {
-    return <CaptchaFail />;
+    return <CaptchaFail metaTitle={t("contact-us:title")} />;
   }
 
   return (

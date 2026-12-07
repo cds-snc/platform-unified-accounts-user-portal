@@ -71,7 +71,9 @@ describe("PasswordPageClient", () => {
   it("renders nothing while registration context is hydrating", () => {
     isHydrated = false;
 
-    const { container } = render(<PasswordPageClient passwordComplexitySettings={{} as never} />);
+    const { container } = render(
+      <PasswordPageClient siteKey="site-key" passwordComplexitySettings={{} as never} />
+    );
 
     expect(container).toBeEmptyDOMElement();
     expect(router.replace).not.toHaveBeenCalled();
@@ -80,7 +82,9 @@ describe("PasswordPageClient", () => {
   it("redirects to register when hydrated but registration data is missing", () => {
     registrationData = null;
 
-    const { container } = render(<PasswordPageClient passwordComplexitySettings={{} as never} />);
+    const { container } = render(
+      <PasswordPageClient siteKey="site-key" passwordComplexitySettings={{} as never} />
+    );
 
     expect(container).toBeEmptyDOMElement();
     expect(router.replace).toHaveBeenCalledWith("/register");
@@ -94,7 +98,7 @@ describe("PasswordPageClient", () => {
       requestId: "req-123",
     };
 
-    render(<PasswordPageClient passwordComplexitySettings={{} as never} />);
+    render(<PasswordPageClient siteKey="site-key" passwordComplexitySettings={{} as never} />);
 
     expect(
       screen.getByText("set-register-password:person@canada.ca:Person:Example:req-123")

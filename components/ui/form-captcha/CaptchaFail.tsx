@@ -3,22 +3,22 @@ import { useEffect, useRef } from "react";
 
 import { useTranslation } from "@i18n/client";
 
-// Displayed when a suspicious user is dectected by Captcha.
-export const CaptchaFail = () => {
+// Displayed when a suspicious user is dectected by hCaptcha.
+export const CaptchaFail = ({ metaTitle }: { metaTitle?: string }) => {
   const { t } = useTranslation("hCaptcha");
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  // Let AT know the page title has changed by updating the document title
-  const newTitle = `${t("failPage.title")} - ${t("contact-us:title")}`;
+  // Let AT know the page section has changed by updating the document title
+  const metaPageTitle = `${t("failPage.title")}${metaTitle ? ` - ${metaTitle}` : ""}`;
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = newTitle;
+    document.title = metaPageTitle;
     return () => {
-      if (document.title === newTitle) {
+      if (document.title === metaPageTitle) {
         document.title = previousTitle;
       }
     };
-  }, [newTitle]);
+  }, [metaPageTitle]);
 
   // Also focus the title since not all AT reliably announce changes to the document title
   useEffect(() => {

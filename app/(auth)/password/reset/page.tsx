@@ -2,6 +2,7 @@
  * Local Relative
  *--------------------------------------------*/
 import { SearchParams } from "@lib/utils";
+import { shouldCheckCaptcha } from "@lib/utils/shouldCheckCaptcha";
 /*--------------------------------------------*
  * Internal Aliases
  *--------------------------------------------*/
@@ -16,7 +17,11 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
       titleI18nKey="password:reset.start.title"
       descriptionI18nKey="password:reset.start.description"
     >
-      <UserNameForm requestId={requestId} />
+      <UserNameForm
+        requestId={requestId}
+        siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""}
+        captchaEnabled={await shouldCheckCaptcha()}
+      />
     </AuthPanel>
   );
 }
