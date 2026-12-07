@@ -255,7 +255,7 @@
         "code": "This field is required"
       },
       "submit": "Continue",
-      "title": "Set up multi-factor authentication",
+      "title": "Set up multifactor authentication",
       "totpRegisterDescription": "To scan the QR code, use an authenticator app, such as Microsoft Authenticator or Google Authenticator."
     },
     "verify": {
@@ -501,7 +501,7 @@
         "verificationFailed": "An error occurred during security key verification"
       },
       "submit": "Continue",
-      "title": "Verify your identity with multi-factor authentication",
+      "title": "Verify your identity with multifactor authentication",
       "usePassword": "Use password"
     }
   },
