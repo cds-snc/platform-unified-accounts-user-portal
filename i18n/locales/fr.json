@@ -6,7 +6,7 @@
   "acceptTOU": {
     "cancel": "Annuler",
     "continue": "Accepter",
-    "title": "Conditions d’utilisation de Plateforme GC"
+    "title": "Lisez et acceptez les conditions d’utilisation de Plateforme GC"
   },
   "accessibility": {
     "title": "Accessibilité"
@@ -16,14 +16,13 @@
       "password": "Mot de passe",
       "reset": "Réinitialiser ou modifier"
     },
-    "errors": {},
     "mfaAuthentication": {
       "addlMethods": "Ajouter une autre méthode",
-      "authenticatorApp": "Appli d'authentification (p. ex., Google/Microsoft authenticator, Authy",
+      "authenticatorApp": "Appli d'authentification",
       "confirmRemove": {
         "cancel": "Annuler",
         "confirm": "Supprimer",
-        "message": "Voulez-vous réellement supprimer",
+        "message": "Voulez-vous réellement supprimer :",
         "title": "Supprimer une méthode de vérification"
       },
       "errors": {
@@ -31,27 +30,27 @@
         "failedToRemoveAuthApp": "L'application d'authentification n'a pas pu être supprimée.",
         "failedToRemoveSecurityKey": "La clé de sécurité n'a pas pu être supprimée."
       },
-      "minimumNum": "Au moins une autre méthode",
-      "noTwoFactor": "Aucune méthode d'authentification à deux facteurs n'est configurée.",
+      "minimumNum": "Au moins une méthode",
+      "noTwoFactor": "Aucune méthode d'authentification multifactorielle n'est configurée.",
       "remove": "Supprimer",
       "securityKey": "Clé de sécurité",
       "success": {
         "authAppRemoved": "L'application d'authentification a été supprimée.",
         "keyRemoved": "La clé de sécurité a été supprimée."
       },
-      "title": "Autres méthodes de vérification",
+      "title": "Méthodes de vérification",
       "unknownDevice": "Appareil inconnu"
     },
     "navigation": {
       "account": "Compte",
       "ariaLabel": "Navigation du compte",
       "product": "Produit",
-      "title": "Paramètres"
+      "title": "Paramètres du compte"
     },
     "personalDetails": {
       "cannotBeChanged": "Ne peut être modifiée",
       "change": "Modifier",
-      "contactSupport": "communiquer avec l'equipe de soutien",
+      "contactSupport": "nous contacter",
       "createNewAccount": "Créer un nouveau compte",
       "email": "Courriel",
       "emailAddress": "Adresse de courriel",
@@ -78,7 +77,7 @@
   },
   "allSet": {
     "continueButton": "Continuer{{app}}",
-    "description": "Votre compte est maintenant sécurisé avec l'authentification à deux facteurs.",
+    "description": "Votre compte est maintenant sécurisé avec l'authentification multifactorielle.",
     "title": "Vous êtes prêt!"
   },
   "beforeYouStart": {
@@ -160,7 +159,7 @@
   },
   "error": {
     "about": "À propos de Plateforme GC",
-    "contact": "Contacter l'équipe de soutien",
+    "contact": "Nous contacter",
     "instructions": "Veuillez réessayer plus tard.",
     "title": "Nous éprouvons des difficultés avec notre site"
   },
@@ -233,8 +232,8 @@
       "text": "Si votre méthode d'authentification multifacteur n'est pas disponible, pour quelque raison que ce soit, veuillez"
     },
     "verify": {
-      "description": "Choisissez l'un des facteurs d'authentification suivants.",
-      "noResults": "Aucun facteur secondaire disponible pour configuration.",
+      "description": "Choisissez l'une des méthodes de vérification suivantes.",
+      "noResults": "Aucune méthode de vérification multifactorielle n'est configurée.",
       "title": "Vérifiez votre identité"
     }
   },
@@ -256,8 +255,8 @@
         "code": "Ce champ est obligatoire"
       },
       "submit": "Continuer",
-      "title": "Configurer l'authentification à deux facteurs",
-      "totpRegisterDescription": "Scannez le code QR ou accédez au lien URL."
+      "title": "Configurer l'authentification multifactorielle",
+      "totpRegisterDescription": "Pour balayer le code QR, utilisez une application d'authentification, telle que Microsoft Authenticator ou Google Authenticator."
     },
     "verify": {
       "authAppTitle": "Utilisez l'application d'authentification",
@@ -355,7 +354,6 @@
       "verificationRequired": "La vérification de l'utilisateur doit être effectuée"
     },
     "reset": {
-      "description": "Réinitialisez votre mot de passe pour continuer à utiliser votre compte.",
       "emailSent": "Si un compte existe pour cette adresse courriel, nous avons envoyé un lien pour réinitialiser votre mot de passe. Le lien expirera dans 15 minutes.",
       "errors": {
         "couldNotSetPassword": "Le mot de passe n'a pas pu être défini.",
@@ -381,14 +379,6 @@
         "maxLength": "Le code de confirmation doit comporter {{maxLength}} caractères au maximum.",
         "required": "Entrez le code de confirmation."
       }
-    },
-    "set": {
-      "errors": {},
-      "labels": {},
-      "required": {}
-    },
-    "verify": {
-      "form": {}
     }
   },
   "privacy-policy": {
@@ -413,7 +403,7 @@
       "action": "Envoyer le code",
       "hint": "On vous demandera de saisir le code de sécurité et d'ajouter une méthode de vérification",
       "item1": "Vous avez saisi votre adresse courriel du GC et choisi un mot de passe",
-      "item2": "Prochaine étape: Envoyer un code de sécurité à votre adresse courriel du GC",
+      "item2": " Étape suivante : Envoyer un code de sécurité à votre adresse courriel du GC",
       "pageTitle": "Prochaines étapes",
       "title": "Prochaines étapes pour vérifier votre compte"
     },
@@ -423,8 +413,7 @@
       "lastname": "Nom de famille"
     },
     "password": {
-      "description": "Nous vous redemandons ces informations car nous transférons tous les comptes GC Forms vers un nouveau fournisseur d'authentification.",
-      "title": "Création du mot de passe"
+      "title": "Créer un mot de passe"
     },
     "terms": {
       "agreement": "En créant un compte, vous acceptez les ",
@@ -492,14 +481,14 @@
         "verificationFailed": "Impossible de vérifier la clé de sécurité. Veuillez réessayer."
       },
       "hint": "Donnez un nom à votre clé",
-      "label": "Nom de la clé de sécurité",
-      "placeholder": "ex : Ma clé de sécurité",
+      "label": "Nommez votre clé de sécurité",
+      "placeholder": "Utilisez un nom qui vous aidera à l'identifier.",
       "submit": "Continuer",
       "title": "Activez votre clé"
     },
     "verify": {
       "confirmation": {
-        "title": "Pour continuer, appuyez sur votre clé de sécurité"
+        "title": "Pour continuer, appuyez sur votre clé de sécurité."
       },
       "description": "Vérifiez votre compte avec votre appareil.",
       "errors": {
@@ -512,12 +501,12 @@
         "verificationFailed": "Une erreur s'est produite lors de la vérification de la clé de sécurité"
       },
       "submit": "Continuer",
-      "title": "Vérifiez l'authentification à deux facteurs",
+      "title": "Vérifiez votre identité avec l'authentification multifactorielle",
       "usePassword": "Utiliser le mot de passe"
     }
   },
   "verify": {
-    "description": "Veuillez entrer le code reçu par courriel. ",
+    "description": "Veuillez entrer le code que vous avez reçu par courriel. ",
     "errors": {
       "couldNotResentEmail": "Le courriel de vérification n'a pas pu être renvoyé. Veuillez réessayer.",
       "couldNotVerifyEmail": "Problème de vérification du courriel",
@@ -528,9 +517,9 @@
     "label": "Code de sécurité",
     "newCode": "Envoyer un nouveau code",
     "sendingNewCode": "Envoi d'un nouveau code...",
-    "sentNewCode": "Nouveau code envoyé",
+    "sentNewCode": "Nouveau code envoyé.",
     "submit": "Continuer",
-    "title": "Vérifiez votre courriel pour le code de sécurité de votre compte",
+    "title": "Vérifiez votre courriel",
     "validation": {
       "length": "Doit contenir 6 caractères",
       "maxLength": "Le code de sécurité doit comporter {{maxLength}} caractères au maximum.",
