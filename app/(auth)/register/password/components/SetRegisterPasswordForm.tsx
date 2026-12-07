@@ -2,6 +2,7 @@
  * Framework and Third-Party
  *--------------------------------------------*/
 import { useState } from "react";
+import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { useHCaptcha } from "@gcforms/hcaptcha/client";
 import { PasswordComplexitySettings } from "@zitadel/proto/zitadel/settings/v2/password_settings_pb";
 
@@ -81,7 +82,12 @@ export function SetRegisterPasswordForm({
         setError(response.error);
         return;
       }
-    } catch {
+    } catch (submissionError) {
+      // Avoid flashing the below error if this is a redirect error
+      if (isRedirectError(submissionError)) {
+        throw submissionError;
+      }
+
       setError("register:errors.couldNotRegisterUser");
     } finally {
       reset();
