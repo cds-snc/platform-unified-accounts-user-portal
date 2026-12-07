@@ -12,7 +12,7 @@ import { ContactUsForm } from "./components/ContactUsForm";
 
 export default async function ContactUsPage() {
   return (
-    <AuthPanel titleI18nKey="contact-us:title" descriptionI18nKey="contact-us:description">
+    <AuthPanel titleI18nKey="contact-us:title" descriptionI18nKey="none">
       <ContactUsForm
         siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""}
         captchaEnabled={await shouldCheckCaptcha()}
