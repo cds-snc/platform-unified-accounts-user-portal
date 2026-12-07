@@ -28,10 +28,7 @@ export default async function Page() {
   }
 
   return (
-    <AuthPanel
-      titleI18nKey="register:password.title"
-      descriptionI18nKey="none"
-    >
+    <AuthPanel titleI18nKey="register:password.title" descriptionI18nKey="none">
       <PasswordPageClient
         passwordComplexitySettings={passwordComplexitySettings}
         siteKey={process.env.HCAPTCHA_SITE_KEY ?? ""}
