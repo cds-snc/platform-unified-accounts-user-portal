@@ -146,7 +146,7 @@ export function ContactUsForm({
   };
 
   if (state.error === "captchaFailed") {
-    return <CaptchaFail />;
+    return <CaptchaFail metaTitle={t("contact-us:title")} />;
   }
 
   return (

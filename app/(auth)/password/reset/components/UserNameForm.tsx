@@ -120,7 +120,7 @@ export const UserNameForm = ({ requestId, siteKey, captchaEnabled = true }: Prop
   };
 
   if (state.error === "captchaFailed") {
-    return <CaptchaFail />;
+    return <CaptchaFail metaTitle={t("password:reset.start.title")} />;
   }
 
   return (

@@ -89,7 +89,7 @@ export function SetRegisterPasswordForm({
   };
 
   if (error === "captchaFailed") {
-    return <CaptchaFail />;
+    return <CaptchaFail metaTitle={t("register:password.title")} />;
   }
 
   return (
