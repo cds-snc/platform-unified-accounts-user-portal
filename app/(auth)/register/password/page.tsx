@@ -30,7 +30,7 @@ export default async function Page() {
   return (
     <AuthPanel
       titleI18nKey="register:password.title"
-      descriptionI18nKey="register:password.description"
+      descriptionI18nKey="none"
     >
       <PasswordPageClient
         passwordComplexitySettings={passwordComplexitySettings}
