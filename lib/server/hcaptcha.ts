@@ -26,11 +26,8 @@ export async function verifyFormCaptcha(token: string) {
   }
 
   return verifyHCaptchaToken(token, {
-    // Temporary Testing - Public hCAPTCHA test keys that always return a failed score:
-    secret: "0x0000000000000000000000000000000000000000",
-    siteKey: "30000000-ffff-ffff-ffff-000000000003",
-    // secret: process.env.HCAPTCHA_SECRET,
-    // siteKey: process.env.HCAPTCHA_SITE_KEY,
+    secret: process.env.HCAPTCHA_SECRET,
+    siteKey: process.env.HCAPTCHA_SITE_KEY,
     remoteIp: process.env.HCAPTCHA_SITE_KEY ? await getClientIp() : undefined,
     maxAllowedScore: HCAPTCHA_MAX_ALLOWED_SCORE,
     logger: {
