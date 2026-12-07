@@ -27,13 +27,13 @@ Pour réinitialiser votre mot de passe :
 });
 
 export const getPasswordResetContactSupportTemplate = (contactUsUrl: string): GCNotifyTemplate => ({
-  subject: "Reset password | Confirmer votre inscription",
+  subject: "Reset password | Réinitialiser votre mot de passe",
   formResponse: `
 Someone asked to reset your password, but your account is not fully set up yet. Please [contact us](${contactUsUrl}) for help.
 
 ---
 
-FR - Someone asked to reset your password, but your account is not fully set up yet. Please [contact us](${contactUsUrl}) for help.`,
+Quelqu'un a demandé la réinitialisation de votre mot de passe, mais votre compte n'est pas encore entièrement configuré. Veuillez [nous contacter](${contactUsUrl}) pour obtenir de l'aide.`,
 });
 
 export const getSecurityCodeTemplate = (code: string): GCNotifyTemplate => ({
