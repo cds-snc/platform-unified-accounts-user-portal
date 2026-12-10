@@ -114,15 +114,14 @@ jobs:
         id: deploy
         env:
           LAMBDA_ENV_VARS: |
-            CUSTOM_REQUEST_HEADERS=Host:auth.cdssandbox.xyz
+            CUSTOM_REQUEST_HEADERS=Host:${{ vars.PR_REVIEW_ENV_ZITADEL_HOST }}
             HCAPTCHA_SITE_KEY=20000000-ffff-ffff-ffff-000000000002
             HCAPTCHA_SECRET=0x0000000000000000000000000000000000000000
-            HOSTNAME=0.0.0.0
             NOTIFY_API_KEY=${{ secrets.PR_REVIEW_ENV_NOTIFY_API_KEY }}
             PASSWORD_RESET_SECRET=${{ secrets.PR_REVIEW_ENV_PASSWORD_RESET_SECRET }}
             RUNTIME_METRICS=1
             TEMPLATE_ID=${{ secrets.PR_REVIEW_ENV_NOTIFY_TEMPLATE_ID }}
-            ZITADEL_API_URL=${{ vars.PR_REVIEW_ENV_ZITADEL_API_URL }}
+            ZITADEL_API_URL=https://idp.${{ vars.PR_REVIEW_ENV_ZITADEL_HOST }}
             ZITADEL_ORGANIZATION=${{ secrets.PR_REVIEW_ENV_ZITADEL_ORGANIZATION }}
             ZITADEL_SERVICE_USER_TOKEN=${{ secrets.PR_REVIEW_ENV_ZITADEL_SERVICE_USER_TOKEN }}
             ZITADEL_SESSION_COOKIE_SECRET=${{ secrets.PR_REVIEW_ENV_ZITADEL_SESSION_COOKIE_SECRET }}
@@ -167,7 +166,7 @@ jobs:
     with:
       account_id: ${{ vars.STAGING_AWS_ACCOUNT_ID }}
       bucket_name: ${{ vars.STAGING_INTEGRATION_TEST_BUCKET_NAME }}
-      idp_url: ${{ vars.STAGING_INTEGRATION_TEST_IDP_URL }}
+      idp_url: https://idp.${{ vars.PR_REVIEW_ENV_ZITADEL_HOST }}
       portal_url: ${{ needs.pr-review-deploy.outputs.url }}
       test_callback_url: ${{ vars.STAGING_INTEGRATION_TEST_CALLBACK_URL }}
       test_client_id: ${{ vars.STAGING_INTEGRATION_TEST_CLIENT_ID }}

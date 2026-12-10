@@ -28,13 +28,9 @@ jobs:
     secrets:
       log_analytics_workspace_id: ${{ secrets.LOG_ANALYTICS_WORKSPACE_ID }}
       log_analytics_workspace_key: ${{ secrets.LOG_ANALYTICS_WORKSPACE_KEY }}
-      register_email: not_needed_for_smoke
       username: ${{ secrets.PROD_INTEGRATION_TEST_USERNAME }}
       password: ${{ secrets.PROD_INTEGRATION_TEST_PASSWORD }}
-      password_reset_secret: not_needed_for_smoke
       totp_secret: ${{ secrets.PROD_INTEGRATION_TEST_TOTP_SECRET }}
-      zitadel_organization_id: not_needed_for_smoke
-      zitadel_service_account_key: not_needed_for_smoke
 
   workflow-failure:
     needs:
