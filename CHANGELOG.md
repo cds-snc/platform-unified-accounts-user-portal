@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.10.2](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.1...v1.10.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* add link to Contact Us page ([#707](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/707)) ([af58928](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/af58928cbd830bdc8c57779f35fae28864708c4b))
+* add translations for missing French content ([#705](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/705)) ([9047fa3](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/9047fa36f74d3a0e8e87a125c9234d72a613b3ff))
+* contact-us link on terms of use ([#715](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/715)) ([fd976f3](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/fd976f3a2c7f193a06a4c913322bb144904438fd))
+* Contact-Us New Page Content ([#701](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/701)) ([85ac330](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/85ac3302001d2607046e94fa74d8f77afd264c52))
+* **csp:** restrict worker-src to 'self' ([#703](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/703)) ([97f647b](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/97f647ba671757c5d7365e9302b5305f4cf1fa5f))
+* hardcode the PR review env vars ([#718](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/718)) ([eff8f4c](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/eff8f4ce70f8fa87299237f4d1d1ac7bd31c06a7))
+* translation from incomplete password reset ([#717](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/717)) ([e71e7a8](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/e71e7a8c03017e6ed4f453fd06e25388b0ce1f91))
+
+
+### Miscellaneous Chores
+
+* add hCaptcha to Account Registration and Password Reset ([#699](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/699)) ([9275670](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/92756707253a2dc484ecf93abf3ceb18f35fc679))
+* Content tweaking after review and testing ([#706](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/706)) ([0fe1215](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/0fe1215c358e7f879bbd1f7062dd4a477ec8a508))
+* **deps:** lock file maintenance ([#713](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/713)) ([eda8276](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/eda8276af64fb40ac7ed321b60dd8e4644d567dc))
+* **deps:** update all minor dependencies ([#711](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/711)) ([46bb560](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/46bb56004b7f190096350ddbd137e766a223b4bd))
+* **deps:** update all non-major github action dependencies ([#709](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/709)) ([75daaf7](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/75daaf76199289e6ebbbb23bb2056407712c817e))
+* **deps:** update all patch dependencies ([#710](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/710)) ([9f9ea78](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/9f9ea7878b2f4b9cdfe630ad536fcfb431e6dc6b))
+* **deps:** update dependency prettier-plugin-sort-json to v4.3.0 ([#712](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/712)) ([dda4c5d](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/dda4c5db3164c23da55da1e8113d653f9476f59e))
+* **deps:** update node.js to 6f1cf0d ([#708](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/708)) ([743411f](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/743411f64ed93e1a2107062a15ec2573665c2e3f))
+
 ## [1.10.1](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.0...v1.10.1) (2026-12-01)
 
 
