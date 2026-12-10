@@ -175,9 +175,9 @@ jobs:
       register_email: ${{ secrets.STAGING_INTEGRATION_TEST_REGISTER_EMAIL }}
       username: ${{ secrets.STAGING_INTEGRATION_TEST_USERNAME }}
       password: ${{ secrets.STAGING_INTEGRATION_TEST_PASSWORD }}
-      password_reset_secret: ${{ secrets.STAGING_INTEGRATION_TEST_PASSWORD_RESET_SECRET }}
+      password_reset_secret: ${{ secrets.PR_REVIEW_PASSWORD_RESET_SECRET }}
       test_callback_url: ${{ secrets.STAGING_INTEGRATION_TEST_CALLBACK_URL }}
       test_client_id: ${{ secrets.STAGING_INTEGRATION_TEST_CLIENT_ID }}
       totp_secret: ${{ secrets.STAGING_INTEGRATION_TEST_TOTP_SECRET }}
-      zitadel_organization_id: ${{ secrets.STAGING_INTEGRATION_TEST_ZITADEL_ORGANIZATION_ID }}
+      zitadel_organization_id: ${{ secrets.PR_REVIEW_ZITADEL_ORGANIZATION }}
       zitadel_service_account_key: ${{ secrets.STAGING_INTEGRATION_TEST_ZITADEL_SERVICE_ACCOUNT_KEY }}
