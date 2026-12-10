@@ -41,10 +41,6 @@ COPY --from=build /src/.next/standalone ./
 COPY --from=build /src/.next/static ./.next/static
 
 COPY public ./public
-COPY scripts/pr-review-entrypoint.sh ./entrypoint.sh
-
-# Required by the entrypoint.sh to load the SSM ParameterStore environment variables
-RUN apk update && apk add --no-cache aws-cli
 
 # Lambda web adapter: https://github.com/awslabs/aws-lambda-web-adapter
 COPY --from=lambda-adapter-source /lambda-adapter /opt/extensions/lambda-adapter
@@ -52,4 +48,4 @@ RUN ln -s /tmp ./.next/cache
 
 EXPOSE 3002
 
-ENTRYPOINT ["./entrypoint.sh"]
+CMD ["node", "server.js"]
