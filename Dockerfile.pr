@@ -31,7 +31,7 @@ ENV GIT_SHA=$GIT_SHA
 ENV AWS_LWA_ASYNC_INIT=true
 ENV AWS_LWA_ENABLE_COMPRESSION=true
 ENV AWS_LWA_READINESS_CHECK_PATH=/healthy
-ENV HOSTNAME=localhost
+ENV HOSTNAME=0.0.0.0
 ENV PORT=3002
 ENV PR_REVIEW=true
 
@@ -41,10 +41,6 @@ COPY --from=build /src/.next/standalone ./
 COPY --from=build /src/.next/static ./.next/static
 
 COPY public ./public
-COPY scripts/pr-review-entrypoint.sh ./entrypoint.sh
-
-# Required by the entrypoint.sh to load the SSM ParameterStore environment variables
-RUN apk update && apk add --no-cache aws-cli
 
 # Lambda web adapter: https://github.com/awslabs/aws-lambda-web-adapter
 COPY --from=lambda-adapter-source /lambda-adapter /opt/extensions/lambda-adapter
@@ -52,4 +48,4 @@ RUN ln -s /tmp ./.next/cache
 
 EXPOSE 3002
 
-ENTRYPOINT ["./entrypoint.sh"]
+CMD ["node", "server.js"]

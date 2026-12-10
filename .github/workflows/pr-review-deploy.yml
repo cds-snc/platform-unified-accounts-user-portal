@@ -112,14 +112,26 @@ jobs:
 
       - name: Deploy the review environment
         id: deploy
+        env:
+          LAMBDA_ENV_VARS: |
+            CUSTOM_REQUEST_HEADERS=Host:${{ vars.PR_REVIEW_ENV_ZITADEL_HOST }}
+            HCAPTCHA_SITE_KEY=20000000-ffff-ffff-ffff-000000000002
+            HCAPTCHA_SECRET=0x0000000000000000000000000000000000000000
+            NOTIFY_API_KEY=${{ secrets.PR_REVIEW_ENV_NOTIFY_API_KEY }}
+            PASSWORD_RESET_SECRET=${{ secrets.PR_REVIEW_ENV_PASSWORD_RESET_SECRET }}
+            RUNTIME_METRICS=1
+            TEMPLATE_ID=${{ secrets.PR_REVIEW_ENV_NOTIFY_TEMPLATE_ID }}
+            ZITADEL_API_URL=https://idp.${{ vars.PR_REVIEW_ENV_ZITADEL_HOST }}
+            ZITADEL_ORGANIZATION=${{ secrets.PR_REVIEW_ENV_ZITADEL_ORGANIZATION }}
+            ZITADEL_SERVICE_USER_TOKEN=${{ secrets.PR_REVIEW_ENV_ZITADEL_SERVICE_USER_TOKEN }}
+            ZITADEL_SESSION_COOKIE_SECRET=${{ secrets.PR_REVIEW_ENV_ZITADEL_SESSION_COOKIE_SECRET }}
         run: |
           URL=$(.github/workflows/scripts/pr-review-deploy.sh \
             "$FUNCTION_NAME-$PR_NUMBER" \
             "$REGISTRY_PREFIX/$IMAGE:pr-$PR_NUMBER-$GITHUB_SHA" \
             "$ROLE_ARN" \
             "${{ secrets.PR_REVIEW_ENV_SUBNET_IDS }}" \
-            "${{ secrets.PR_REVIEW_ENV_SECURITY_GROUP_IDS }}" \
-            "${{ vars.STAGING_INTEGRATION_TEST_IDP_URL }}")
+            "${{ secrets.PR_REVIEW_ENV_SECURITY_GROUP_IDS }}")
           echo "URL=$URL" >> $GITHUB_OUTPUT
 
       - name: PR comment
@@ -154,17 +166,17 @@ jobs:
     with:
       account_id: ${{ vars.STAGING_AWS_ACCOUNT_ID }}
       bucket_name: ${{ vars.STAGING_INTEGRATION_TEST_BUCKET_NAME }}
-      idp_url: ${{ vars.STAGING_INTEGRATION_TEST_IDP_URL }}
+      idp_url: https://idp.${{ vars.PR_REVIEW_ENV_ZITADEL_HOST }}
       portal_url: ${{ needs.pr-review-deploy.outputs.url }}
+      test_callback_url: ${{ vars.STAGING_INTEGRATION_TEST_CALLBACK_URL }}
+      test_client_id: ${{ vars.STAGING_INTEGRATION_TEST_CLIENT_ID }}
     secrets:
       log_analytics_workspace_id: ${{ secrets.LOG_ANALYTICS_WORKSPACE_ID }}
       log_analytics_workspace_key: ${{ secrets.LOG_ANALYTICS_WORKSPACE_KEY }}
       register_email: ${{ secrets.STAGING_INTEGRATION_TEST_REGISTER_EMAIL }}
       username: ${{ secrets.STAGING_INTEGRATION_TEST_USERNAME }}
       password: ${{ secrets.STAGING_INTEGRATION_TEST_PASSWORD }}
-      password_reset_secret: ${{ secrets.STAGING_INTEGRATION_TEST_PASSWORD_RESET_SECRET }}
-      test_callback_url: ${{ secrets.STAGING_INTEGRATION_TEST_CALLBACK_URL }}
-      test_client_id: ${{ secrets.STAGING_INTEGRATION_TEST_CLIENT_ID }}
+      password_reset_secret: ${{ secrets.PR_REVIEW_ENV_PASSWORD_RESET_SECRET }}
       totp_secret: ${{ secrets.STAGING_INTEGRATION_TEST_TOTP_SECRET }}
-      zitadel_organization_id: ${{ secrets.STAGING_INTEGRATION_TEST_ZITADEL_ORGANIZATION_ID }}
+      zitadel_organization_id: ${{ secrets.PR_REVIEW_ENV_ZITADEL_ORGANIZATION }}
       zitadel_service_account_key: ${{ secrets.STAGING_INTEGRATION_TEST_ZITADEL_SERVICE_ACCOUNT_KEY }}

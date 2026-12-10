@@ -249,7 +249,7 @@ describe("password reset links", () => {
     await expect(verifyResetLink(token())).resolves.toBeUndefined();
     expect(getUserByID).not.toHaveBeenCalled();
     expect(logMessage.warn).toHaveBeenCalledWith("Failed to verify password reset link", {
-      error: new Error("Password reset link signature did not match"),
+      err: new Error("Password reset link signature did not match"),
     });
   });
 
@@ -352,7 +352,7 @@ describe("password reset links", () => {
       vi.mocked(lookup).mockRejectedValue(new Error("Zitadel unavailable"));
       await expect(verifyResetLink(sign())).resolves.toBeUndefined();
       expect(logMessage.warn).toHaveBeenCalledWith("Failed to verify password reset link", {
-        error: expect.any(Error),
+        err: expect.any(Error),
       });
     }
   );

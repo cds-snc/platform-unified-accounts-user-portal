@@ -22,19 +22,15 @@ jobs:
       bucket_name: ${{ vars.PROD_INTEGRATION_TEST_BUCKET_NAME }}
       idp_url: ${{ vars.PROD_INTEGRATION_TEST_IDP_URL }}
       portal_url: ${{ vars.PROD_INTEGRATION_TEST_PORTAL_URL }}
+      test_callback_url: ${{ vars.PROD_INTEGRATION_TEST_CALLBACK_URL }}
+      test_client_id: ${{ vars.PROD_INTEGRATION_TEST_CLIENT_ID }}
       test_command: "test:playwright:smoke"
     secrets:
       log_analytics_workspace_id: ${{ secrets.LOG_ANALYTICS_WORKSPACE_ID }}
       log_analytics_workspace_key: ${{ secrets.LOG_ANALYTICS_WORKSPACE_KEY }}
-      register_email: ${{ secrets.PROD_INTEGRATION_TEST_REGISTER_EMAIL }}
       username: ${{ secrets.PROD_INTEGRATION_TEST_USERNAME }}
       password: ${{ secrets.PROD_INTEGRATION_TEST_PASSWORD }}
-      password_reset_secret: ${{ secrets.PROD_INTEGRATION_TEST_PASSWORD_RESET_SECRET }}
-      test_callback_url: ${{ secrets.PROD_INTEGRATION_TEST_CALLBACK_URL }}
-      test_client_id: ${{ secrets.PROD_INTEGRATION_TEST_CLIENT_ID }}
       totp_secret: ${{ secrets.PROD_INTEGRATION_TEST_TOTP_SECRET }}
-      zitadel_organization_id: ${{ secrets.PROD_INTEGRATION_TEST_ZITADEL_ORGANIZATION_ID }}
-      zitadel_service_account_key: ${{ secrets.PROD_INTEGRATION_TEST_ZITADEL_SERVICE_ACCOUNT_KEY }}
 
   workflow-failure:
     needs:

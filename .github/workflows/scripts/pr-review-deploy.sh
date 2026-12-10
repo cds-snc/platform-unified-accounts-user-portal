@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-# Usage: pr-review-deploy.sh <function-name> <image-uri> <role-arn> <subnet-ids> <security-group-ids> <zitadel-api-url>
+# Usage: pr-review-deploy.sh <function-name> <image-uri> <role-arn> <subnet-ids> <security-group-ids>
+# Requires LAMBDA_ENV_VARS: newline separated `KEY=value` pairs set as the function's environment variables.
 # Outputs the function URL to stdout
 
 FUNCTION_NAME="$1"
@@ -9,7 +10,10 @@ IMAGE_URI="$2"
 ROLE_ARN="$3"
 SUBNET_IDS="$4"
 SECURITY_GROUP_IDS="$5"
-ZITADEL_API_URL="$6"
+
+ENV_VARS_JSON="$(printf '%s\n' "${LAMBDA_ENV_VARS:?LAMBDA_ENV_VARS is required}" | jq -Rn '
+  [inputs | select(test("\\S")) | capture("^(?<key>[^=]+)=(?<value>.*)$")] | from_entries
+')"
 
 if aws lambda get-function --function-name "$FUNCTION_NAME" > /dev/null 2>&1; then
   aws lambda update-function-code \
@@ -60,7 +64,7 @@ APP_HOST="$(echo "$URL" | sed -E 's#^https?://##; s#/.*$##')"
 
 aws lambda update-function-configuration \
   --function-name "$FUNCTION_NAME" \
-  --environment "Variables={ZITADEL_API_URL=$ZITADEL_API_URL,APP_HOST=$APP_HOST}" > /dev/null 2>&1
+  --environment "$(echo "$ENV_VARS_JSON" | jq -c --arg app_host "$APP_HOST" '{Variables: (. + {APP_HOST: $app_host})}')" > /dev/null 2>&1
 
 aws lambda wait function-updated --function-name "$FUNCTION_NAME" > /dev/null 2>&1
 

@@ -15,6 +15,12 @@ on:
       portal_url:
         required: true
         type: string
+      test_callback_url:
+        required: true
+        type: string
+      test_client_id:
+        required: true
+        type: string
       test_command:
         required: false
         default: "test:playwright"
@@ -25,23 +31,19 @@ on:
       log_analytics_workspace_key:
         required: true
       register_email:
-        required: true
+        required: false
       username:
         required: true
       password:
         required: true
       password_reset_secret:
-        required: true
-      test_callback_url:
-        required: true
-      test_client_id:
-        required: true
+        required: false
       totp_secret:
         required: true
       zitadel_organization_id:
-        required: true
+        required: false
       zitadel_service_account_key:
-        required: true
+        required: false
 
 env:
   AWS_REGION: ca-central-1
@@ -88,8 +90,8 @@ jobs:
           REGISTER_EMAIL: ${{ secrets.register_email }}
           USERNAME: ${{ secrets.username }}
           PASSWORD: ${{ secrets.password }}
-          TEST_CALLBACK_URL: ${{ secrets.test_callback_url }}
-          TEST_CLIENT_ID: ${{ secrets.test_client_id }}
+          TEST_CALLBACK_URL: ${{ inputs.test_callback_url }}
+          TEST_CLIENT_ID: ${{ inputs.test_client_id }}
           TEST_COMMAND: ${{ inputs.test_command }}
           TOTP_SECRET: ${{ secrets.totp_secret }}
           ZITADEL_ORGANIZATION_ID: ${{ secrets.zitadel_organization_id }}
