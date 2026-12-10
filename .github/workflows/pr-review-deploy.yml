@@ -169,6 +169,8 @@ jobs:
       bucket_name: ${{ vars.STAGING_INTEGRATION_TEST_BUCKET_NAME }}
       idp_url: ${{ vars.STAGING_INTEGRATION_TEST_IDP_URL }}
       portal_url: ${{ needs.pr-review-deploy.outputs.url }}
+      test_callback_url: ${{ vars.STAGING_INTEGRATION_TEST_CALLBACK_URL }}
+      test_client_id: ${{ vars.STAGING_INTEGRATION_TEST_CLIENT_ID }}
     secrets:
       log_analytics_workspace_id: ${{ secrets.LOG_ANALYTICS_WORKSPACE_ID }}
       log_analytics_workspace_key: ${{ secrets.LOG_ANALYTICS_WORKSPACE_KEY }}
@@ -176,8 +178,6 @@ jobs:
       username: ${{ secrets.STAGING_INTEGRATION_TEST_USERNAME }}
       password: ${{ secrets.STAGING_INTEGRATION_TEST_PASSWORD }}
       password_reset_secret: ${{ secrets.PR_REVIEW_ENV_PASSWORD_RESET_SECRET }}
-      test_callback_url: ${{ secrets.STAGING_INTEGRATION_TEST_CALLBACK_URL }}
-      test_client_id: ${{ secrets.STAGING_INTEGRATION_TEST_CLIENT_ID }}
       totp_secret: ${{ secrets.STAGING_INTEGRATION_TEST_TOTP_SECRET }}
       zitadel_organization_id: ${{ secrets.PR_REVIEW_ENV_ZITADEL_ORGANIZATION }}
       zitadel_service_account_key: ${{ secrets.STAGING_INTEGRATION_TEST_ZITADEL_SERVICE_ACCOUNT_KEY }}

@@ -22,6 +22,8 @@ jobs:
       bucket_name: ${{ vars.PROD_INTEGRATION_TEST_BUCKET_NAME }}
       idp_url: ${{ vars.PROD_INTEGRATION_TEST_IDP_URL }}
       portal_url: ${{ vars.PROD_INTEGRATION_TEST_PORTAL_URL }}
+      test_callback_url: ${{ vars.PROD_INTEGRATION_TEST_CALLBACK_URL }}
+      test_client_id: ${{ vars.PROD_INTEGRATION_TEST_CLIENT_ID }}
       test_command: "test:playwright:smoke"
     secrets:
       log_analytics_workspace_id: ${{ secrets.LOG_ANALYTICS_WORKSPACE_ID }}
@@ -30,8 +32,6 @@ jobs:
       username: ${{ secrets.PROD_INTEGRATION_TEST_USERNAME }}
       password: ${{ secrets.PROD_INTEGRATION_TEST_PASSWORD }}
       password_reset_secret: not_needed_for_smoke
-      test_callback_url: ${{ secrets.PROD_INTEGRATION_TEST_CALLBACK_URL }}
-      test_client_id: ${{ secrets.PROD_INTEGRATION_TEST_CLIENT_ID }}
       totp_secret: ${{ secrets.PROD_INTEGRATION_TEST_TOTP_SECRET }}
       zitadel_organization_id: not_needed_for_smoke
       zitadel_service_account_key: not_needed_for_smoke
