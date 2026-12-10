@@ -139,7 +139,7 @@ export async function verifyResetLink(token: string): Promise<ResetLinkPayload |
 
     return resetLink;
   } catch (error) {
-    logMessage.warn("Failed to verify password reset link", { error });
+    logMessage.warn("Failed to verify password reset link", { err: error });
     return undefined;
   }
 }
