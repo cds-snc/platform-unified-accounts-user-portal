@@ -85,7 +85,7 @@
     "@clack/prompts": "^1.7.0",
     "@connectrpc/connect": "^2.1.1",
     "@gcds-core/tokens": "^1.0.0",
-    "@gcforms/types": "1.0.43",
+    "@gcforms/types": "1.0.46",
     "@playwright/test": "^1.60.0",
     "@tailwindcss/postcss": "^4.3.0",
     "@testing-library/jest-dom": "^6.9.1",
