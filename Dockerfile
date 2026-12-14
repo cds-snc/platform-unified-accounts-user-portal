@@ -1,4 +1,4 @@
-FROM node:26-alpine@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3 AS base
+FROM node:26-alpine@sha256:a85c917db887075c282eb60f0877fc22fe5e125ba27b6b35e8a711992fa0b483 AS base
 
 ARG GIT_SHA
 
@@ -14,7 +14,7 @@ RUN npm install --global corepack@0.36.0 && corepack enable
 RUN pnpm install
 RUN pnpm build
 
-FROM node:26-alpine@sha256:6f1cf0d806fd6aca7a9f10de5f02fa0fa9a63d27b42ff073159aae3168e92be3 AS final
+FROM node:26-alpine@sha256:a85c917db887075c282eb60f0877fc22fe5e125ba27b6b35e8a711992fa0b483 AS final
 LABEL maintainer="-"
 
 ARG GIT_SHA
