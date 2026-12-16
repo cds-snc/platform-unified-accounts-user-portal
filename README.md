@@ -48,6 +48,10 @@ pnpm test        # run tests
 
 The host should also have an entry in `SITES` ([constants/site-config.ts](constants/site-config.ts)), which sets the site's base URL and links. A host without an entry throws, except in development or PR review, where it falls back to the `dev` or `authStaging` site.
 
+## Optional environment variables
+
+- `GTM_ID`: Google Tag Manager container ID (e.g. `GTM-XXXXXXX`). Set it in the server environment to load the container on all portal pages. Leave it unset or blank to omit both scripts.
+
 ## Stack
 
 - Next.js 16
