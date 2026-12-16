@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.3](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.2...v1.10.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* run next upgrade ([#727](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/727)) ([143b9b8](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/143b9b89f67d1785f9882a78b3dbc06b75cb8a5b))
+
+
+### Miscellaneous Chores
+
+* upgrade to latest Next.js release ([#725](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/725)) ([8cd456c](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/8cd456cd051296618b4f79844f5b3dc5b2c6ec8c))
+
 ## [1.10.2](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.1...v1.10.2) (2026-12-14)
 
 
