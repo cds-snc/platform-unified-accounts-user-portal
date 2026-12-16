@@ -23,12 +23,18 @@ export const generateCSP = (): { csp: string; nonce: string } => {
     ? `'self' 'nonce-${nonce}' 'unsafe-eval' 'strict-dynamic'`
     : `'self' 'nonce-${nonce}' 'strict-dynamic'`;
   const styleSrc = isDev ? `'self' 'unsafe-inline'` : `'self' 'nonce-${nonce}'`;
+  const imgSrc = ["'self'", "blob:", "data:"];
+  const connectSrc = ["'self'", "hcaptcha.com", "*.hcaptcha.com"];
+  if (process.env.GTM_ID?.trim()) {
+    imgSrc.push("www.googletagmanager.com");
+    connectSrc.push("www.googletagmanager.com", "www.google-analytics.com", "www.google.com");
+  }
 
   const cspHeader = `
     default-src 'self';
     script-src ${scriptSrc};
     style-src ${styleSrc};
-    img-src 'self' blob: data:;
+    img-src ${imgSrc.join(" ")};
     font-src 'self';
     object-src 'none';
     worker-src 'self';
@@ -36,7 +42,7 @@ export const generateCSP = (): { csp: string; nonce: string } => {
     form-action 'self';
     frame-src hcaptcha.com *.hcaptcha.com;
     frame-ancestors 'none';
-    connect-src 'self' hcaptcha.com *.hcaptcha.com;
+    connect-src ${connectSrc.join(" ")};
     ${isDev ? "" : "upgrade-insecure-requests;"}
   `;
 
