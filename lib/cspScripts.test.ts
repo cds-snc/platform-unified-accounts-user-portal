@@ -27,6 +27,27 @@ describe("generateCSP", () => {
     expect(csp).toContain("worker-src 'self';");
   });
 
+  it.each([undefined, "  "])(
+    "keeps the default image and connection sources when GTM_ID is %j",
+    (gtmId) => {
+      vi.stubEnv("GTM_ID", gtmId);
+      const { csp } = generateCSP();
+
+      expect(csp).toContain("img-src 'self' blob: data:;");
+      expect(csp).toContain("connect-src 'self' hcaptcha.com *.hcaptcha.com;");
+    }
+  );
+
+  it("allows the configured GTM integration to load images and make connections", () => {
+    vi.stubEnv("GTM_ID", "GTM-TEST123");
+    const { csp } = generateCSP();
+
+    expect(csp).toContain("img-src 'self' blob: data: www.googletagmanager.com;");
+    expect(csp).toContain(
+      "connect-src 'self' hcaptcha.com *.hcaptcha.com www.googletagmanager.com www.google-analytics.com www.google.com;"
+    );
+  });
+
   describe("production mode (NODE_ENV !== 'development')", () => {
     it("includes nonce in script-src", () => {
       vi.stubEnv("NODE_ENV", "production");
@@ -70,12 +91,11 @@ describe("generateCSP", () => {
       expect(csp).toContain("'strict-dynamic'");
     });
 
-    it("allows hCaptcha resources", () => {
+    it("allows hCaptcha frames", () => {
       vi.stubEnv("NODE_ENV", "production");
       const { csp } = generateCSP();
 
       expect(csp).toContain("frame-src hcaptcha.com *.hcaptcha.com;");
-      expect(csp).toContain("connect-src 'self' hcaptcha.com *.hcaptcha.com;");
     });
   });
 
