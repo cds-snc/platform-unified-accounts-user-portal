@@ -1,24 +1,26 @@
 packages: []
-
 blockExoticSubdeps: true
-minimumReleaseAge: 10080 # 7 days
-
+minimumReleaseAge: 10080
 allowBuilds:
-  "@parcel/watcher": false
+  '@parcel/watcher': false
   esbuild: true
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
   - next@16.5.2
-  - "@next/env@16.5.2"
-  - "@next/eslint-plugin-next@16.5.2"
-  - "@next/swc-darwin-arm64@16.5.2"
-  - "@next/swc-darwin-x64@16.5.2"
-  - "@next/swc-linux-arm64-gnu@16.5.2"
-  - "@next/swc-linux-arm64-musl@16.5.2"
-  - "@next/swc-linux-x64-gnu@16.5.2"
-  - "@next/swc-linux-x64-musl@16.5.2"
-  - "@next/swc-win32-arm64-msvc@16.5.2"
-  - "@next/swc-win32-x64-msvc@16.5.2"
-  - eslint-config-next@16.5.2
-  - "@cdssnc/sanitize-pii@2.3.1"
+  - '@next/env@16.5.2'
+  - '@next/eslint-plugin-next@16.5.2'
+  - '@next/swc-darwin-arm64@16.5.2'
+  - '@next/swc-darwin-x64@16.5.2'
+  - '@next/swc-linux-arm64-gnu@16.5.2'
+  - '@next/swc-linux-arm64-musl@16.5.2'
+  - '@next/swc-linux-x64-gnu@16.5.2'
+  - '@next/swc-linux-x64-musl@16.5.2'
+  - '@next/swc-win32-arm64-msvc@16.5.2'
+  - '@next/swc-win32-x64-msvc@16.5.2'
+  - 'eslint-config-next@16.5.2'
+  - '@next/mdx@16.5.2'
+  - '@types/react@19.3.4'
+overrides:
+  '@types/react': 19.3.4
+  '@types/react-dom': 19.3.0
