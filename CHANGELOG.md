@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.3...v1.11.0) (2026-12-16)
+
+
+### Features
+
+* **analytics:** add google tag manager snippet ([#728](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/728)) ([65d87f6](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/65d87f6496129b726dd0431dd46c9e8497190503))
+
 ## [1.10.3](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.2...v1.10.3) (2026-12-16)
 
 
