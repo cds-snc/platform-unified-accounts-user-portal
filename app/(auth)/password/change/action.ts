@@ -3,6 +3,7 @@
  * Framework and Third-Party
  *--------------------------------------------*/
 
+import { redirect } from "next/navigation";
 import { create } from "@zitadel/client";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
 
@@ -11,11 +12,17 @@ import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_
  *--------------------------------------------*/
 import { AuthenticatedAction } from "@lib/actions/authenticated";
 import { changePassword, verifyPassword } from "@lib/server/password";
+import { hasRecentStrongMFA } from "@lib/server/route-protection";
+import { buildUrlWithRequestId } from "@lib/utils";
 import { validatePassword } from "@lib/validation/validationSchemas";
 
 export const changePasswordFormAction = AuthenticatedAction(
   { authLevel: "mfa_required" },
   async function changePasswordFormAction(session, password: string, requestId?: string) {
+    if (!hasRecentStrongMFA(session)) {
+      redirect(buildUrlWithRequestId("/password/change/verify", requestId));
+    }
+
     const validationResult = await validatePassword({ password } as {
       [k: string]: FormDataEntryValue;
     });

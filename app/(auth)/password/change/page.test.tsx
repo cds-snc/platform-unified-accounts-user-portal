@@ -5,7 +5,7 @@ import { create } from "@zitadel/client";
 import { SessionSchema } from "@zitadel/proto/zitadel/session/v2/session_pb";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { checkAuthenticationLevel, hasStrongMFA } from "@lib/server/route-protection";
+import { checkAuthenticationLevel, hasRecentStrongMFA } from "@lib/server/route-protection";
 import { getPasswordComplexitySettings } from "@lib/zitadel";
 
 import Page from "./page";
@@ -31,7 +31,7 @@ vi.mock("@lib/server/route-protection", () => ({
     PASSWORD_REQUIRED: "password_required",
   },
   checkAuthenticationLevel: vi.fn(),
-  hasStrongMFA: vi.fn(),
+  hasRecentStrongMFA: vi.fn(),
 }));
 
 vi.mock("@lib/zitadel", () => ({
@@ -88,7 +88,7 @@ describe("password/change page", () => {
     vi.mocked(checkAuthenticationLevel).mockResolvedValue({
       session: strongMfaSession,
     } as never);
-    vi.mocked(hasStrongMFA).mockReturnValue(true);
+    vi.mocked(hasRecentStrongMFA).mockReturnValue(true);
 
     vi.mocked(getPasswordComplexitySettings).mockResolvedValue({} as never);
 
@@ -97,11 +97,11 @@ describe("password/change page", () => {
     });
   });
 
-  it("redirects to strong MFA verification when only password is verified", async () => {
+  it("redirects to strong MFA verification when strong MFA is missing or stale", async () => {
     vi.mocked(checkAuthenticationLevel).mockResolvedValue({
       session: passwordOnlySession,
     } as never);
-    vi.mocked(hasStrongMFA).mockReturnValue(false);
+    vi.mocked(hasRecentStrongMFA).mockReturnValue(false);
 
     await expect(Page(PageParams)).rejects.toThrow("NEXT_REDIRECT");
 

@@ -8,7 +8,11 @@ import { redirect } from "next/navigation";
  * Internal Aliases
  *--------------------------------------------*/
 import { logMessage } from "@lib/logger";
-import { AuthLevel, checkAuthenticationLevel, hasStrongMFA } from "@lib/server/route-protection";
+import {
+  AuthLevel,
+  checkAuthenticationLevel,
+  hasRecentStrongMFA,
+} from "@lib/server/route-protection";
 import { buildUrlWithRequestId } from "@lib/utils";
 import { SearchParams } from "@lib/utils";
 import { getPasswordComplexitySettings } from "@lib/zitadel";
@@ -23,7 +27,7 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
   const { requestId } = await props.searchParams;
   const session = await checkAuthenticationLevel(AuthLevel.PASSWORD_REQUIRED, requestId);
 
-  if (!hasStrongMFA(session)) {
+  if (!hasRecentStrongMFA(session)) {
     redirect(buildUrlWithRequestId("/password/change/verify", requestId));
   }
 

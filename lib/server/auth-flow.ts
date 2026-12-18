@@ -8,6 +8,7 @@ import { AuthenticationMethodType } from "@zitadel/proto/zitadel/user/v2/user_se
 import { logMessage } from "@lib/logger";
 import { loginWithOIDCAndSession } from "@lib/oidc";
 import { loadActiveSession } from "@lib/session";
+import type { VerifyNextStep } from "@lib/validation/validationSchemas";
 
 import { buildUrlWithRequestId } from "../utils";
 
@@ -18,6 +19,14 @@ type FinishFlowCommand = {
   sessionId: string;
   requestId?: string;
 };
+
+const VERIFY_NEXT_STEP_PATHS: Record<VerifyNextStep, string> = {
+  passwordChange: "/password/change",
+};
+
+export function redirectToVerifyNextStep(nextStep: VerifyNextStep, requestId?: string): never {
+  redirect(buildUrlWithRequestId(VERIFY_NEXT_STEP_PATHS[nextStep], requestId), "push");
+}
 
 /**
  * Complete authentication flow or get next URL for navigation

@@ -31,6 +31,7 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
         loginName={session.factors?.user?.loginName}
         requestId={requestId}
         displayName={session.factors?.user?.displayName}
+        nextStep="passwordChange"
       />
     </AuthPanel>
   );

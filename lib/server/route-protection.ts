@@ -89,6 +89,23 @@ export function hasStrongMFA(session: SessionWithAuthData | null): boolean {
   return factors.totpVerified || factors.u2fVerified;
 }
 
+export const RECENT_STRONG_MFA_MAX_AGE_MS = 5 * 60 * 1000;
+
+export function hasRecentStrongMFA(
+  session: SessionWithAuthData | null,
+  maxAgeMs: number = RECENT_STRONG_MFA_MAX_AGE_MS
+): boolean {
+  if (!session) return false;
+
+  const verifiedAtTimes = [session.factors?.totp?.verifiedAt, session.factors?.webAuthN?.verifiedAt]
+    .filter((verifiedAt) => verifiedAt !== undefined)
+    .map((verifiedAt) => timestampDate(verifiedAt).getTime());
+
+  if (verifiedAtTimes.length === 0) return false;
+
+  return Date.now() - Math.max(...verifiedAtTimes) <= maxAgeMs;
+}
+
 type SetupProtectionSession = {
   authMethods?: AuthenticationMethodType[];
   factors?: Session["factors"];
