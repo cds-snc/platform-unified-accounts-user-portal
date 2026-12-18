@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.11.0...v1.11.1) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency jsdom to v31 ([#733](https://github.com/cds-snc/platform-unified-accounts-user-portal/issues/733)) ([bd0650b](https://github.com/cds-snc/platform-unified-accounts-user-portal/commit/bd0650b439a381dd6f78d83341072d61b76f855a))
+
 ## [1.11.0](https://github.com/cds-snc/platform-unified-accounts-user-portal/compare/v1.10.3...v1.11.0) (2026-12-16)
 
 
