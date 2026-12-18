@@ -12,9 +12,13 @@ import { logMessage } from "@lib/logger";
 /*--------------------------------------------*
  * Internal Aliases
  *--------------------------------------------*/
-import { completeFlowAndRedirect } from "@lib/server/auth-flow";
+import { completeFlowAndRedirect, redirectToVerifyNextStep } from "@lib/server/auth-flow";
 import { updateSession } from "@lib/server/session";
-import { validateTotpCode } from "@lib/validation/validationSchemas";
+import {
+  validateTotpCode,
+  validateVerifyNextStep,
+  type VerifyNextStep,
+} from "@lib/validation/validationSchemas";
 import { getZitadelUiError, type ZitadelErrorKey } from "@lib/zitadel-errors";
 export type FormState = {
   // Translated on the client so the message always matches the language the user is viewing.
@@ -33,9 +37,13 @@ export const handleOTPFormSubmit = AuthenticatedAction(
   { authLevel: "basic_session" },
   async function handleOTPFormSubmit(
     _,
-    { code, requestId }: { code: string; requestId?: string }
+    { code, requestId, nextStep }: { code: string; requestId?: string; nextStep?: VerifyNextStep }
   ): Promise<FormState> {
-    if (typeof code !== "string" || (requestId && typeof requestId !== "string")) {
+    if (
+      typeof code !== "string" ||
+      (requestId && typeof requestId !== "string") ||
+      !validateVerifyNextStep(nextStep).success
+    ) {
       throw new Error("Invalid parameters");
     }
 
@@ -72,6 +80,10 @@ export const handleOTPFormSubmit = AuthenticatedAction(
         errorKey: getZitadelUiError("otp.verify", response.error).errorKey,
         formData: { code: normalizedCode },
       };
+    }
+
+    if (nextStep) {
+      redirectToVerifyNextStep(nextStep, requestId);
     }
 
     // Always include sessionId to ensure we load the exact session that was just updated

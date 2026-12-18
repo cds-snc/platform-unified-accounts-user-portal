@@ -12,7 +12,10 @@ import { getSafeErrorMessageFromKey } from "@lib/safeErrorMessage";
  * Internal Aliases
  *--------------------------------------------*/
 import { coerceToArrayBuffer, coerceToBase64Url } from "@lib/utils/base64";
-import type { PublicKeyCredentialAssertionData } from "@lib/validation/validationSchemas";
+import type {
+  PublicKeyCredentialAssertionData,
+  VerifyNextStep,
+} from "@lib/validation/validationSchemas";
 import { useTranslation } from "@i18n";
 import { Alert, ErrorStatus } from "@components/ui/form";
 
@@ -27,6 +30,7 @@ type PublicKeyCredentialRequestOptionsData = {
 
 type Props = {
   requestId?: string;
+  nextStep?: VerifyNextStep;
 };
 
 async function getCredentialAssertionData(
@@ -72,7 +76,7 @@ async function getCredentialAssertionData(
   };
 }
 
-export function LoginU2F({ requestId }: Props) {
+export function LoginU2F({ requestId, nextStep }: Props) {
   const [error, setError] = useState<string>("");
 
   const { t } = useTranslation("u2f");
@@ -106,6 +110,7 @@ export function LoginU2F({ requestId }: Props) {
     const result = await verifyU2FLogin({
       publicKeyCredential: data,
       requestId,
+      nextStep,
     });
     if (result && "error" in result) {
       // result translation handled server side
