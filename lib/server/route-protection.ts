@@ -91,8 +91,10 @@ export function hasStrongMFA(session: SessionWithAuthData | null): boolean {
 
 export const RECENT_STRONG_MFA_MAX_AGE_MS = 5 * 60 * 1000;
 
+export const MFA_CLOCK_SKEW_TOLERANCE_MS = 60 * 1000;
+
 export function hasRecentStrongMFA(
-  session: SessionWithAuthData | null,
+  session: Pick<Session, "factors"> | null | undefined,
   maxAgeMs: number = RECENT_STRONG_MFA_MAX_AGE_MS
 ): boolean {
   if (!session) return false;
@@ -103,7 +105,8 @@ export function hasRecentStrongMFA(
 
   if (verifiedAtTimes.length === 0) return false;
 
-  return Date.now() - Math.max(...verifiedAtTimes) <= maxAgeMs;
+  const ageMs = Date.now() - Math.max(...verifiedAtTimes);
+  return ageMs >= -MFA_CLOCK_SKEW_TOLERANCE_MS && ageMs <= maxAgeMs;
 }
 
 type SetupProtectionSession = {
@@ -112,7 +115,7 @@ type SetupProtectionSession = {
 };
 
 /**
- * Users who already configured a strong MFA factor must re-verify it before adding more MFA methods.
+ * Users who already configured a strong MFA factor must have recently re-verified it before adding more MFA methods.
  */
 export function requiresStrongMfaSetupVerification(
   session: SetupProtectionSession | null | undefined
@@ -131,10 +134,7 @@ export function requiresStrongMfaSetupVerification(
     return false;
   }
 
-  const hasVerifiedStrongMFA =
-    !!session.factors?.totp?.verifiedAt || !!session.factors?.webAuthN?.verifiedAt;
-
-  return !hasVerifiedStrongMFA;
+  return !hasRecentStrongMFA(session);
 }
 
 /**
@@ -227,10 +227,10 @@ export async function checkAuthenticationLevel(
       }
       if (requiresStrongMfaSetupVerification(session)) {
         logMessage.debug(
-          `[Authentication Level] Required: ${requiredLevel}, Reason: Existing strong MFA not verified, Redirecting: "/mfa"`
+          `[Authentication Level] Required: ${requiredLevel}, Reason: Existing strong MFA not recently verified, Redirecting: "/mfa/set/verify"`
         );
 
-        redirect(buildUrlWithRequestId("/mfa", requestIdRef));
+        redirect(buildUrlWithRequestId("/mfa/set/verify", requestIdRef));
       }
       if (requiresEmailVerificationInSession(session)) {
         logMessage.debug(

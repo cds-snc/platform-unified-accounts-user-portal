@@ -22,6 +22,7 @@ type FinishFlowCommand = {
 
 const VERIFY_NEXT_STEP_PATHS: Record<VerifyNextStep, string> = {
   passwordChange: "/password/change",
+  mfaSetup: "/mfa/set",
 };
 
 export function redirectToVerifyNextStep(nextStep: VerifyNextStep, requestId?: string): never {

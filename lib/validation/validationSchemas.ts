@@ -101,7 +101,7 @@ const requestIdSchema = () => ({
   requestId: v.optional(v.pipe(v.string(), v.trim(), v.maxLength(200, "maxLength"))),
 });
 
-export const VERIFY_NEXT_STEPS = ["passwordChange"] as const;
+export const VERIFY_NEXT_STEPS = ["passwordChange", "mfaSetup"] as const;
 export type VerifyNextStep = (typeof VERIFY_NEXT_STEPS)[number];
 
 const verifyNextStepSchema = () => ({
