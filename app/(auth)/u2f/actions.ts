@@ -16,13 +16,14 @@ import { AuthenticatedAction } from "@lib/actions/authenticated";
  * Internal Aliases
  *--------------------------------------------*/
 import { getActiveSessionCookie } from "@lib/cookies";
-import { completeFlowAndRedirect } from "@lib/server/auth-flow";
+import { completeFlowAndRedirect, redirectToVerifyNextStep } from "@lib/server/auth-flow";
 import { setSessionAndUpdateCookie } from "@lib/server/cookie";
 import { updateSession } from "@lib/server/session";
 import {
   type PublicKeyCredentialAssertionData,
   validateRequestId,
   validateU2FLoginCommand,
+  type VerifyNextStep,
 } from "@lib/validation/validationSchemas";
 
 import { U2F_ERRORS } from "./u2f-errors";
@@ -31,6 +32,7 @@ type VerifyU2FLoginCommand = {
   publicKeyCredential: PublicKeyCredentialAssertionData;
   requestId?: string;
   completeFlow?: boolean;
+  nextStep?: VerifyNextStep;
 };
 
 export const verifyU2FLogin = AuthenticatedAction(
@@ -41,7 +43,12 @@ export const verifyU2FLogin = AuthenticatedAction(
       return { error: U2F_ERRORS.SESSION_VERIFICATION_FAILED };
     }
 
-    const { publicKeyCredential, requestId, completeFlow = true } = loginValidation.output;
+    const {
+      publicKeyCredential,
+      requestId,
+      completeFlow = true,
+      nextStep,
+    } = loginValidation.output;
     const activeSessionCookie = await getActiveSessionCookie();
     const checks = create(ChecksSchema, {
       webAuthN: { credentialAssertionData: publicKeyCredential },
@@ -58,6 +65,9 @@ export const verifyU2FLogin = AuthenticatedAction(
 
     if (!updatedSession) {
       return { error: U2F_ERRORS.SESSION_VERIFICATION_FAILED };
+    }
+    if (nextStep) {
+      redirectToVerifyNextStep(nextStep, requestId);
     }
     if (completeFlow) {
       return completeFlowAndRedirect({

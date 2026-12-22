@@ -1,0 +1,38 @@
+/*--------------------------------------------*
+ * Framework and Third-Party
+ *--------------------------------------------*/
+import { redirect } from "next/navigation";
+import { AuthenticationMethodType } from "@zitadel/proto/zitadel/user/v2/user_service_pb";
+
+import { LoginTOTP } from "@root/app/(auth)/otp/time-based/components/LoginTOTP";
+/*--------------------------------------------*
+ * Internal Aliases
+ *--------------------------------------------*/
+import { AuthLevel, checkAuthenticationLevel } from "@lib/server/route-protection";
+import { buildUrlWithRequestId, type SearchParams } from "@lib/utils";
+import { AuthPanel } from "@components/auth/AuthPanel";
+
+export default async function Page(props: { searchParams: Promise<SearchParams> }) {
+  const { requestId } = await props.searchParams;
+
+  const session = await checkAuthenticationLevel(AuthLevel.PASSWORD_REQUIRED, requestId);
+
+  if (!session.authMethods?.includes(AuthenticationMethodType.TOTP)) {
+    redirect(buildUrlWithRequestId("/mfa/set/verify", requestId));
+  }
+
+  return (
+    <AuthPanel
+      titleI18nKey="otp:verify.authAppTitle"
+      descriptionI18nKey="none"
+      imageSrc="/img/auth-app-icon.png"
+    >
+      <LoginTOTP
+        loginName={session.factors?.user?.loginName}
+        requestId={requestId}
+        displayName={session.factors?.user?.displayName}
+        nextStep="mfaSetup"
+      />
+    </AuthPanel>
+  );
+}

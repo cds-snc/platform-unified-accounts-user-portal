@@ -10,6 +10,9 @@ import {
   AuthLevel,
   checkAuthenticationLevel,
   checkSessionFactors,
+  hasRecentStrongMFA,
+  MFA_CLOCK_SKEW_TOLERANCE_MS,
+  RECENT_STRONG_MFA_MAX_AGE_MS,
   requiresEmailVerificationInSession,
   requiresStrongMfaSetupVerification,
 } from "./route-protection";
@@ -85,6 +88,66 @@ describe("route-protection", () => {
         },
       } as never)
     ).toBe(false);
+  });
+
+  describe("hasRecentStrongMFA", () => {
+    const sessionWith = (factors: Record<string, unknown>) =>
+      ({ factors: { user: { id: "user-123" }, ...factors } }) as never;
+
+    it("is false without a strong MFA factor, even with a verified password", () => {
+      expect(hasRecentStrongMFA(sessionWith({ password: { verifiedAt: {} } }))).toBe(false);
+      expect(hasRecentStrongMFA(null)).toBe(false);
+    });
+
+    it.each(["totp", "webAuthN"])("is true when %s was verified within the window", (factor) => {
+      vi.mocked(timestampDate).mockReturnValue(new Date(Date.now() - 60_000));
+      expect(hasRecentStrongMFA(sessionWith({ [factor]: { verifiedAt: {} } }))).toBe(true);
+    });
+
+    it.each(["totp", "webAuthN"])("is false when %s was verified outside the window", (factor) => {
+      vi.mocked(timestampDate).mockReturnValue(
+        new Date(Date.now() - RECENT_STRONG_MFA_MAX_AGE_MS - 1_000)
+      );
+      expect(hasRecentStrongMFA(sessionWith({ [factor]: { verifiedAt: {} } }))).toBe(false);
+    });
+
+    it("uses the most recently verified strong factor", () => {
+      vi.mocked(timestampDate)
+        .mockReturnValueOnce(new Date(Date.now() - 10 * 60 * 60 * 1000))
+        .mockReturnValueOnce(new Date(Date.now() - 30_000));
+      expect(
+        hasRecentStrongMFA(sessionWith({ totp: { verifiedAt: {} }, webAuthN: { verifiedAt: {} } }))
+      ).toBe(true);
+    });
+
+    describe("window boundaries", () => {
+      const now = new Date("2026-12-22T12:00:00.000Z").getTime();
+      const verifiedAtOffset = (offsetMs: number) => {
+        vi.mocked(timestampDate).mockReturnValue(new Date(now + offsetMs));
+        return hasRecentStrongMFA(sessionWith({ totp: { verifiedAt: {} } }));
+      };
+
+      beforeEach(() => {
+        vi.useFakeTimers();
+        vi.setSystemTime(now);
+      });
+
+      afterEach(() => {
+        vi.useRealTimers();
+      });
+
+      it("is true at exactly the maximum age and false just past it", () => {
+        expect(verifiedAtOffset(-RECENT_STRONG_MFA_MAX_AGE_MS)).toBe(true);
+        expect(verifiedAtOffset(-RECENT_STRONG_MFA_MAX_AGE_MS - 1)).toBe(false);
+      });
+
+      it("tolerates a future verifiedAt only within the clock skew allowance", () => {
+        expect(verifiedAtOffset(5_000)).toBe(true);
+        expect(verifiedAtOffset(MFA_CLOCK_SKEW_TOLERANCE_MS)).toBe(true);
+        expect(verifiedAtOffset(MFA_CLOCK_SKEW_TOLERANCE_MS + 1)).toBe(false);
+        expect(verifiedAtOffset(10 * 60 * 1000)).toBe(false);
+      });
+    });
   });
 
   describe("requiresEmailVerificationInSession", () => {
@@ -266,7 +329,32 @@ describe("route-protection", () => {
     await expect(checkAuthenticationLevel(AuthLevel.MFA_CHANGE_REQUIRED)).rejects.toThrow(
       "NEXT_REDIRECT"
     );
-    expect(mockRedirect).toHaveBeenCalledWith("/mfa");
+    expect(mockRedirect).toHaveBeenCalledWith("/mfa/set/verify");
+  });
+
+  it("requires fresh strong MFA re-verification before MFA changes when the existing check is stale", async () => {
+    const staleVerifiedAt = {};
+    vi.mocked(timestampDate).mockImplementation((timestamp) =>
+      timestamp === staleVerifiedAt
+        ? new Date(Date.now() - RECENT_STRONG_MFA_MAX_AGE_MS - 1_000)
+        : new Date(Date.now() + 10_000)
+    );
+    vi.mocked(loadActiveSession).mockResolvedValue({
+      authMethods: [AuthenticationMethodType.TOTP],
+      factors: {
+        user: { id: "user-123" },
+        password: { verifiedAt: {} },
+        totp: { verifiedAt: staleVerifiedAt },
+      },
+      expirationDate: new Date(),
+      emailVerified: true,
+      requestId: "oidc_123",
+    } as never);
+
+    await expect(checkAuthenticationLevel(AuthLevel.MFA_CHANGE_REQUIRED)).rejects.toThrow(
+      "NEXT_REDIRECT"
+    );
+    expect(mockRedirect).toHaveBeenCalledWith("/mfa/set/verify?requestId=oidc_123");
   });
 
   it("allows MFA changes after strong MFA verification", async () => {

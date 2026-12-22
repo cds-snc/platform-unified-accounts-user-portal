@@ -10,6 +10,7 @@ import Link from "next/link";
  * Internal Aliases
  *--------------------------------------------*/
 import { getSafeErrorMessageFromKey } from "@lib/safeErrorMessage";
+import type { VerifyNextStep } from "@lib/validation/validationSchemas";
 import { I18n, useTranslation } from "@i18n";
 import { UserAvatar } from "@components/account/user-avatar";
 import { useSiteConfig } from "@components/contexts/SiteConfigContext";
@@ -25,10 +26,12 @@ export function LoginTOTP({
   loginName,
   requestId,
   displayName,
+  nextStep,
 }: {
   loginName?: string;
   requestId?: string;
   displayName?: string;
+  nextStep?: VerifyNextStep;
 }) {
   const { t } = useTranslation("otp");
   const { getSiteLink } = useSiteConfig();
@@ -36,7 +39,7 @@ export function LoginTOTP({
 
   const localFormAction = async (_: FormState, formData?: FormData) => {
     const enteredCode = (formData?.get("code") as string) ?? "";
-    const result = await handleOTPFormSubmit({ code: enteredCode, requestId });
+    const result = await handleOTPFormSubmit({ code: enteredCode, requestId, nextStep });
 
     return result;
   };

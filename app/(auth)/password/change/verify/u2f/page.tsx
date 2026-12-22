@@ -36,7 +36,7 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
         showDropdown={false}
       />
       <div className="w-full">
-        <LoginU2F requestId={requestId} />
+        <LoginU2F requestId={requestId} nextStep="passwordChange" />
       </div>
     </AuthPanel>
   );

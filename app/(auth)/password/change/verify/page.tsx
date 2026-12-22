@@ -22,7 +22,7 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
   const canUseTotp = session.authMethods?.includes(AuthenticationMethodType.TOTP) ?? false;
   const canUseU2F = session.authMethods?.includes(AuthenticationMethodType.U2F) ?? false;
 
-  if (session.factors?.user?.id || (!canUseTotp && !canUseU2F)) {
+  if (!canUseTotp && !canUseU2F) {
     logMessage.info("Password change requires at least one configured strong MFA method");
     redirect("/account");
   }

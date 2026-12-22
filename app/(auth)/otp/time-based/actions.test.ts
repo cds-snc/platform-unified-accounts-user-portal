@@ -2,9 +2,9 @@ import { Code, ConnectError } from "@connectrpc/connect";
 import { ErrorDetailSchema } from "@zitadel/proto/zitadel/message_pb";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { completeFlowAndRedirect } from "@lib/server/auth-flow";
+import { completeFlowAndRedirect, redirectToVerifyNextStep } from "@lib/server/auth-flow";
 import { updateSession } from "@lib/server/session";
-import { validateTotpCode } from "@lib/validation/validationSchemas";
+import { validateTotpCode, validateVerifyNextStep } from "@lib/validation/validationSchemas";
 
 import { handleOTPFormSubmit } from "./actions";
 
@@ -21,10 +21,12 @@ vi.mock("@lib/server/session", () => ({
 
 vi.mock("@lib/server/auth-flow", () => ({
   completeFlowAndRedirect: vi.fn(),
+  redirectToVerifyNextStep: vi.fn(),
 }));
 
 vi.mock("@lib/validation/validationSchemas", () => ({
   validateTotpCode: vi.fn(),
+  validateVerifyNextStep: vi.fn(),
 }));
 
 vi.mock("@lib/logger", () => ({
@@ -41,6 +43,7 @@ describe("handleOTPFormSubmit", () => {
     vi.clearAllMocks();
 
     vi.mocked(validateTotpCode).mockResolvedValue({ success: true } as never);
+    vi.mocked(validateVerifyNextStep).mockReturnValue({ success: true } as never);
   });
 
   it("returns the invalid code message when Zitadel rejects the code with an invalid argument error", async () => {
@@ -126,5 +129,28 @@ describe("handleOTPFormSubmit", () => {
       requestId: "request-123",
     });
     expect(result.errorKey).toBe("set.genericError");
+  });
+
+  it("redirects to the requested next step instead of completing the flow on success", async () => {
+    vi.mocked(updateSession).mockResolvedValue({ sessionId: "session-123" });
+    vi.mocked(redirectToVerifyNextStep).mockImplementation(() => {
+      throw new Error("NEXT_REDIRECT");
+    });
+
+    await expect(
+      handleOTPFormSubmit({ code: "123456", requestId: "oidc_123", nextStep: "passwordChange" })
+    ).rejects.toThrow("NEXT_REDIRECT");
+
+    expect(redirectToVerifyNextStep).toHaveBeenCalledWith("passwordChange", "oidc_123");
+    expect(completeFlowAndRedirect).not.toHaveBeenCalled();
+  });
+
+  it("rejects an unknown next step before verifying the code", async () => {
+    vi.mocked(validateVerifyNextStep).mockReturnValue({ success: false } as never);
+
+    await expect(
+      handleOTPFormSubmit({ code: "123456", nextStep: "https://evil.example" as never })
+    ).rejects.toThrow("Invalid parameters");
+    expect(updateSession).not.toHaveBeenCalled();
   });
 });
